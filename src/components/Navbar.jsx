@@ -1,90 +1,191 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  Menu, X, ChevronDown, 
-  Smartphone, Code2, Cloud, 
-  Settings, ShoppingBag, Palette 
-} from 'lucide-react';
-import { Link as RouterLink } from 'react-router-dom';
-import logo from '../assets/sanmati_solution_logo.png';
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import './Navbar.css';
 
-const Navbar = ({ darkText = false }) => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mobileDropdownOpen, setMobileDropdownOpen] = useState(false);
+const SERVICE_LINKS = [
+  { title: 'Web Development', path: '/services/web-development' },
+  { title: 'Mobile App Development', path: '/mobileappdevelopment' },
+  { title: 'E-commerce Solutions', path: '/services/e-commerce' },
+  { title: 'Cloud Services', path: '/services/cloud' },
+  { title: 'IT Support & Maintenance', path: '/services/it-support' },
+  { title: 'UI/UX Design', path: '/services/ui-ux' },
+];
 
-  const services = [
-    { title: 'Web & API Development', icon: Code2, path: '/services/web-development' },
-    { title: 'Mobile App Development', icon: Smartphone, path: '/services/mobile-app-development' },
-    { title: 'E-commerce Solutions', icon: ShoppingBag, path: '/services/e-commerce-solutions' },
-    { title: 'Cloud & AWS Services', icon: Cloud, path: '/services/cloud-services' },
-    { title: 'IT Support & Maintenance', icon: Settings, path: '/services/it-support' },
-    { title: 'UI/UX & Graphics Design', icon: Palette, path: '/services/ui-ux-design' },
-  ];
+const Navbar = () => {
+  const { pathname } = useLocation();
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const isServicesActive =
+    pathname.startsWith('/services') || pathname === '/mobileappdevelopment';
+  const isAboutActive = pathname === '/about';
+  const isContactActive = pathname === '/contact';
+  const isHomeActive = pathname === '/';
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 20);
     };
-
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <nav className={`navbar ${isScrolled ? 'scrolled' : ''} ${darkText ? 'nav-dark-text' : ''}`}>
-      <div className="container nav-container">
-        <RouterLink to="/" className="nav-logo">
-          <div className="logo-image-container">
-            <img src={logo} alt="Sanmati Solution" className="nav-logo-img" />
-          </div>
-        </RouterLink>
+    <header className={`sn-navbar${isScrolled ? ' scrolled' : ''}`}>
+      <div className="sn-nav-container">
+        <Link to="/" className="sn-brand" aria-label="Sanmati Solution Home">
+          <img src="/img/logo-BgRemove.jpeg" alt="Sanmati Solution" />
+        </Link>
 
-        <div className={`nav-links ${mobileMenuOpen ? 'active' : ''}`}>
-          <RouterLink to="/" onClick={() => setMobileMenuOpen(false)}>Home</RouterLink>
-          
-          <div className={`nav-item-dropdown ${mobileDropdownOpen ? 'mobile-open' : ''}`}>
-            <div className="dropdown-trigger">
-              <RouterLink to="/services" onClick={() => { setMobileMenuOpen(false); setMobileDropdownOpen(false); }}>
-                Services
-              </RouterLink>
-              <button 
-                className="mobile-dropdown-toggle"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setMobileDropdownOpen(!mobileDropdownOpen);
-                }}
-                aria-label="Toggle services dropdown"
-              >
-                <ChevronDown size={18} className="dropdown-arrow" />
-              </button>
-            </div>
-            <div className="dropdown-menu">
-              {services.map((svc, i) => (
-                <RouterLink 
-                  key={i} 
-                  to={svc.path} 
-                  className="dropdown-item" 
-                  onClick={() => { setMobileMenuOpen(false); setMobileDropdownOpen(false); }}
+        <nav className="sn-nav" aria-label="Main navigation">
+          <Link to="/" className={`sn-nav-link${isHomeActive ? ' active' : ''}`}>
+            Home
+          </Link>
+
+          <div
+            className="sn-dropdown-wrap"
+            onMouseEnter={() => setServicesOpen(true)}
+            onMouseLeave={() => setServicesOpen(false)}
+          >
+            <Link
+              to="/services"
+              className={`sn-nav-link${isServicesActive ? ' active' : ''}`}
+              onClick={() => setServicesOpen((prev) => !prev)}
+            >
+              Services
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path
+                  d="M2.5 4.5L6 8L9.5 4.5"
+                  stroke="#082653"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </Link>
+
+            {servicesOpen && (
+              <div className="sn-dropdown-menu">
+                <Link
+                  to="/services"
+                  className="sn-dropdown-item"
+                  onClick={() => setServicesOpen(false)}
                 >
-                  <svc.icon size={18} className="svc-icon" />
-                  <span>{svc.title}</span>
-                </RouterLink>
-              ))}
-            </div>
+                  All Services
+                </Link>
+                {SERVICE_LINKS.map((svc) => (
+                  <Link
+                    key={svc.path}
+                    to={svc.path}
+                    className="sn-dropdown-item"
+                    onClick={() => setServicesOpen(false)}
+                  >
+                    {svc.title}
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
 
-          <RouterLink to="/about" onClick={() => setMobileMenuOpen(false)}>About</RouterLink>
-          <RouterLink to="/contact" className="nav-contact-btn" onClick={() => setMobileMenuOpen(false)}>
-            Contact Us
-          </RouterLink>
-        </div>
+          <Link to="/about" className={`sn-nav-link${isAboutActive ? ' active' : ''}`}>
+            About
+          </Link>
 
-        <button className="mobile-menu-btn" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-          {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+          <Link to="/contact" className={`sn-nav-link${isContactActive ? ' active' : ''}`}>
+            Contact
+          </Link>
+        </nav>
+
+        <Link to="/contact" className="sn-nav-cta sn-nav-cta-desktop">
+          Get In Touch
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M3 8H13M9 4L13 8L9 12"
+              stroke="#ffffff"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </Link>
+
+        <button
+          type="button"
+          className="sn-mobile-toggle"
+          aria-label="Toggle navigation menu"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+        >
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            {mobileMenuOpen ? (
+              <path
+                d="M6 6L18 18M18 6L6 18"
+                stroke="#06295a"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+            ) : (
+              <path
+                d="M4 7H20M4 12H20M4 17H20"
+                stroke="#06295a"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+            )}
+          </svg>
         </button>
       </div>
-    </nav>
+
+      {mobileMenuOpen && (
+        <div className="sn-mobile-menu">
+          <Link
+            to="/"
+            className={`sn-nav-link${isHomeActive ? ' active' : ''}`}
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Home
+          </Link>
+          <Link
+            to="/services"
+            className={`sn-nav-link${isServicesActive ? ' active' : ''}`}
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Services
+          </Link>
+          <Link
+            to="/about"
+            className={`sn-nav-link${isAboutActive ? ' active' : ''}`}
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            About
+          </Link>
+          <Link
+            to="/contact"
+            className={`sn-nav-link${isContactActive ? ' active' : ''}`}
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Contact
+          </Link>
+          <Link
+            to="/contact"
+            className="sn-nav-cta"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Get In Touch
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M3 8H13M9 4L13 8L9 12"
+                stroke="#ffffff"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </Link>
+        </div>
+      )}
+    </header>
   );
 };
 

@@ -1,180 +1,382 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import { MapPin, Phone, Mail, Send, Facebook, Twitter, Instagram, Linkedin, MessageCircle } from 'lucide-react';
 import './ContactPage.css';
-import heroBg from '../assets/services/contact.png'; // Reusing a professional background
 
 const ContactPage = () => {
-  const revealRefs = useRef([]);
-  revealRefs.current = [];
-
-  const addToRefs = (el) => {
-    if (el && !revealRefs.current.includes(el)) {
-      revealRefs.current.push(el);
-    }
-  };
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: '',
+  });
+  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    revealRefs.current.forEach((ref) => {
-      observer.observe(ref);
-    });
-
-    return () => observer.disconnect();
   }, []);
 
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+    setFormData({ name: '', email: '', subject: '', message: '' });
+  };
+
   return (
-    <>
-      <Navbar darkText={true} />
-      <div className="contact-page">
-        {/* Hero Section */}
-        <section
-          className="contact-hero cover-background"
-          style={{ backgroundImage: `url(${heroBg})` }}
+    <div className="cp-root">
+      <Navbar />
+
+      {/* Hero */}
+      <section
+        className="cp-hero"
+        style={{
+          backgroundImage: `linear-gradient(90deg, rgba(6, 28, 62, 0.88) 0%, rgba(7, 34, 72, 0.56) 50%, rgba(10, 42, 86, 0.16) 100%), url('/img/bg.png')`,
+        }}
+      >
+        <svg
+          className="cp-hero-decor"
+          viewBox="0 0 1440 224"
+          preserveAspectRatio="none"
+          aria-hidden="true"
         >
-          <div className="shape-image-animation">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 180 2500 200" fill="#fff" preserveAspectRatio="none">
-              <path d="M 0 250 C 1200 400 1200 50 3000 250 L 3000 550 L 0 550 L 0 250">
-                <animate
-                  attributeName="d"
-                  dur="5s"
-                  values="M 0 250 C 1200 400 1200 50 3000 250 L 3000 550 L 0 550 L 0 250;
-                          M 0 250 C 400 50 400 400 3000 250 L 3000 550 L 0 550 L 0 250;
-                          M 0 250 C 1200 400 1200 50 3000 250 L 3000 550 L 0 550 L 0 250"
-                  repeatCount="indefinite"
+          <polygon points="0,72 96,224 0,224" fill="#06224a" opacity="0.95" />
+          <polygon points="0,120 76,224 0,224" fill="#ff7900" />
+        </svg>
+
+        <div className="cp-container cp-hero-content">
+          <div className="cp-crumb">
+            <Link to="/">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9.5z"
+                  fill="#ffffff"
                 />
-              </path>
-            </svg>
+              </svg>
+              Home
+            </Link>
+            <span>&rsaquo;</span>
+            <span>Contact Us</span>
           </div>
 
-          <div className="container h-100 position-relative z-2">
-            <div className="contact-hero-content">
-              <div className="contact-hero-text reveal-up" ref={addToRefs}>
-                <div className="breadcrumbs">
-                  Home &gt; Contact Us
-                </div>
-                <h1 className="contact-title">Contact Us</h1>
+          <h1>
+            Contact <span>Us</span>
+          </h1>
+          <p>We&apos;re here to help. Get in touch with us!</p>
+          <div className="cp-hero-rule" />
+        </div>
+      </section>
+
+      {/* Main Content */}
+      <main className="cp-main-bg">
+        <svg
+          className="cp-bg-svg"
+          viewBox="0 0 1440 1000"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="cpWave1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#e8f1fc" stopOpacity="0.6" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="cpWave2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#eef4fc" stopOpacity="0.8" />
+              <stop offset="100%" stopColor="#f6faff" stopOpacity="0.95" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0,0 L1440,0 L1440,220 C1120,290 820,160 440,250 C220,305 90,280 0,310 Z"
+            fill="url(#cpWave1)"
+          />
+          <path
+            d="M0,710 C280,640 620,770 980,690 C1220,635 1350,590 1440,570 L1440,1000 L0,1000 Z"
+            fill="url(#cpWave2)"
+          />
+        </svg>
+
+        {/* Top 3 Info Cards */}
+        <section className="cp-info-strip">
+          <div className="cp-container cp-info-grid">
+            <div className="cp-info-card">
+              <div className="cp-info-ico">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2.2 2A16 16 0 0 1 3 6.2 2 2 0 0 1 5 4z"
+                    fill="#ff7900"
+                  />
+                </svg>
+              </div>
+              <div>
+                <h3>Call Us</h3>
+                <strong>+91 90232 60875</strong>
+                <span>Mon - Sat: 9AM - 7PM</span>
+              </div>
+            </div>
+
+            <div className="cp-info-card">
+              <div className="cp-info-ico">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2.5" fill="#ff7900" />
+                  <path d="M4 7l8 6 8-6" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+              </div>
+              <div>
+                <h3>Email Us</h3>
+                <strong>sanmatisolution@gmail.com</strong>
+                <span>We reply within 24hrs</span>
+              </div>
+            </div>
+
+            <div className="cp-info-card">
+              <div className="cp-info-ico">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M12 21s7-6.2 7-11.5A7 7 0 1 0 5 9.5C5 14.8 12 21 12 21z"
+                    fill="#ff7900"
+                  />
+                  <circle cx="12" cy="9.5" r="2.5" fill="#ffffff" />
+                </svg>
+              </div>
+              <div>
+                <h3>Our Location</h3>
+                <span>
+                  A/321, Sun Trade Center, Near Gujarat Gas, Char Rasta, Vapi - 396195, Gujarat
+                </span>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Section 1: Locations */}
-        <section className="location-section reveal" ref={addToRefs}>
-          <div className="container">
-            <div className="location-grid">
-              <div className="location-text-side reveal-left" ref={addToRefs}>
-                <span className="badge-pill-outline">LET'S WORK TOGETHER</span>
-                <h2 className="section-main-title">Reach out to us or visit our location.</h2>
-                <p className="section-desc">Feel free to contact us or drop by at our location. We're here to assist you!</p>
-                <a href="#contact-form" className="btn-gradient-red">
-                  <Send size={18} className="me-2" /> Send Message
-                </a>
-              </div>
+        {/* Contact Details + Send Us a Message */}
+        <section className="cp-contact-sec">
+          <div className="cp-container cp-contact-grid">
+            <div>
+              <span className="cp-pill">
+                <i />
+                Get In Touch
+              </span>
+              <h2 className="cp-heading">
+                We&apos;d Love to Hear
+                <br />
+                From <span>You</span>
+              </h2>
+              <p className="cp-sub">
+                Have a project in mind? Need expert advice? Our team is ready to assist you.
+              </p>
 
-              <div className="location-cards-side reveal-right" ref={addToRefs}>
-                <div className="address-card main-card">
-                  <div className="card-map-header">
-                    <iframe
-                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3741.0772274483!2d72.9094033!3d20.3797677!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be0cf3181813e31%3A0x67305988e4695e1e!2sSun%20Trade%20Center!5e0!3m2!1sen!2sin!4v1713856000000!5m2!1sen!2sin"
-                      width="100%"
-                      height="150"
-                      style={{ border: 0, borderRadius: '10px 10px 0 0' }}
-                      allowFullScreen=""
-                      loading="lazy"
-                    ></iframe>
+              <div className="cp-detail-list">
+                <div className="cp-detail-item">
+                  <div className="cp-detail-ico">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path
+                        d="M12 21s7-6.2 7-11.5A7 7 0 1 0 5 9.5C5 14.8 12 21 12 21z"
+                        stroke="#09264f"
+                        strokeWidth="2"
+                      />
+                      <circle cx="12" cy="9.5" r="2.2" fill="#09264f" />
+                    </svg>
                   </div>
-                  <div className="card-body-v2">
-                    <h4 className="city-title">Vapi, IN</h4>
-                    <p className="full-address">A/321, Sun Trade Center, Near Gujarat Gas, Char Rasta, Vapi - 396195, Gujarat 396191, IN</p>
-                    <a href="https://maps.google.com/?q=Sun+Trade+Center+Vapi+Gujarat" target="_blank" rel="noopener noreferrer" className="map-link">View on map</a>
-                    <div className="card-email">
-                      <Mail size={14} className="me-2 icon-primary" />
-                      <span><a href="mailto:sanmatisolution@gmail.com" style={{ color: 'inherit', textDecoration: 'none' }}>sanmatisolution@gmail.com</a></span>
-                    </div>
+                  <div>
+                    <strong>Our Office</strong>
+                    <span>
+                      A/321, Sun Trade Center, Near Gujarat Gas, Char Rasta, Vapi - 396195, Gujarat,
+                      India
+                    </span>
                   </div>
                 </div>
 
+                <div className="cp-detail-item">
+                  <div className="cp-detail-ico">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path
+                        d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2.2 2A16 16 0 0 1 3 6.2 2 2 0 0 1 5 4z"
+                        fill="#09264f"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <strong>Call Us</strong>
+                    <span>+91 90232 60875</span>
+                  </div>
+                </div>
 
+                <div className="cp-detail-item">
+                  <div className="cp-detail-ico">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <rect x="3" y="5" width="18" height="14" rx="2.5" fill="#09264f" />
+                      <path d="M4 7l8 6 8-6" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" />
+                    </svg>
+                  </div>
+                  <div>
+                    <strong>Email Us</strong>
+                    <span>sanmatisolution@gmail.com</span>
+                  </div>
+                </div>
+
+                <div className="cp-detail-item">
+                  <div className="cp-detail-ico">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" stroke="#09264f" strokeWidth="2" />
+                      <path d="M12 7v5l3.5 2" stroke="#09264f" strokeWidth="2" strokeLinecap="round" />
+                    </svg>
+                  </div>
+                  <div>
+                    <strong>Working Hours</strong>
+                    <span>Mon - Sat: 9:00 AM - 7:00 PM</span>
+                  </div>
+                </div>
               </div>
+            </div>
+
+            <div className="cp-form-card">
+              <h3 className="cp-form-title">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M21 3L3 11l7 3.5L21 3z" fill="#ff7900" />
+                  <path d="M10 14.5L13.5 21L21 3L10 14.5z" fill="#e56800" />
+                </svg>
+                Send Us a Message
+              </h3>
+
+              <form className="cp-form" onSubmit={handleSubmit}>
+                <div className="cp-field">
+                  <label htmlFor="cp-name">
+                    Your Name <span>*</span>
+                  </label>
+                  <input
+                    id="cp-name"
+                    name="name"
+                    type="text"
+                    placeholder="Enter your name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+
+                <div className="cp-field">
+                  <label htmlFor="cp-email">
+                    Email Address <span>*</span>
+                  </label>
+                  <input
+                    id="cp-email"
+                    name="email"
+                    type="email"
+                    placeholder="Enter your email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+
+                <div className="cp-field">
+                  <label htmlFor="cp-subject">Subject</label>
+                  <select
+                    id="cp-subject"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleChange}
+                  >
+                    <option value="">Select subject</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Mobile App Development">Mobile App Development</option>
+                    <option value="E-commerce Solutions">E-commerce Solutions</option>
+                    <option value="Cloud Services">Cloud Services</option>
+                    <option value="UI/UX Design">UI/UX Design</option>
+                    <option value="IT Support & Maintenance">IT Support &amp; Maintenance</option>
+                  </select>
+                </div>
+
+                <div className="cp-field">
+                  <label htmlFor="cp-message">
+                    Your Message <span>*</span>
+                  </label>
+                  <textarea
+                    id="cp-message"
+                    name="message"
+                    rows="4"
+                    placeholder="Write your message..."
+                    value={formData.message}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+
+                {submitted && (
+                  <div className="cp-status-msg">
+                    Thank you! Your message has been received. Our team will contact you shortly.
+                  </div>
+                )}
+
+                <button type="submit" className="cp-submit-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M21 3L3 11l7 3.5L21 3z" fill="#ffffff" />
+                    <path d="M10 14.5L13.5 21L21 3L10 14.5z" fill="#ffe1c4" />
+                  </svg>
+                  Send Message &rarr;
+                </button>
+              </form>
             </div>
           </div>
         </section>
 
-        {/* Section 2: Form & Support */}
-        <section id="contact-form" className="form-help-section reveal" ref={addToRefs}>
-          <div className="container">
-            <div className="form-help-grid">
-              <div className="help-card-white reveal-left" ref={addToRefs}>
-                <span className="badge-pill-outline">LET'S WORK TOGETHER</span>
-                <h2 className="help-title">Ready to help you!</h2>
-                <p className="help-desc">We're here to help and answer any question you might have.</p>
-
-                <div className="support-details">
-                  <div className="support-detail-item">
-                    <span className="detail-label">Need support?</span>
-                    <p className="detail-value"><a href="mailto:sanmatisolution@gmail.com" style={{ color: 'inherit', textDecoration: 'none' }}>sanmatisolution@gmail.com</a></p>
-                  </div>
-                  
-                  <div className="support-detail-item">
-                    <span className="detail-label">Visit headquarters?</span>
-                    <a href="https://maps.google.com/?q=Sun+Trade+Center+Vapi+Gujarat" target="_blank" rel="noopener noreferrer" className="detail-link">View on google map</a>
-                  </div>
-                </div>
-              </div>
-
-              <div className="actual-form-side reveal-right" ref={addToRefs}>
-                <h2 className="form-side-title">Looking for any help?</h2>
-                <form className="sanmati-contact-form">
-                  <div className="input-group-v2">
-                    <label>ENTER YOUR NAME*</label>
-                    <input type="text" placeholder="What's your good name" required />
-                  </div>
-                  <div className="input-group-v2">
-                    <label>EMAIL ADDRESS*</label>
-                    <input type="email" placeholder="Enter your email address" required />
-                  </div>
-                  <div className="input-group-v2">
-                    <label>SERVICE INTERESTED IN*</label>
-                    <select required defaultValue="">
-                      <option value="" disabled>Select a service</option>
-                      <option value="web">Website Development</option>
-                      <option value="app">Mobile App Development</option>
-                      <option value="software">Custom Software</option>
-                      <option value="other">Other</option>
-                    </select>
-                  </div>
-                  <div className="input-group-v2">
-                    <label>YOUR MESSAGE</label>
-                    <textarea placeholder="Describe about your project" rows="3"></textarea>
-                  </div>
-
-                  <div className="form-footer-v2">
-                    <p className="consent-text">We will never collect information about you without your explicit consent.</p>
-                    <button type="submit" className="btn-dark-rounded">Send message</button>
-                  </div>
-                </form>
-              </div>
+        {/* Map */}
+        <section className="cp-map-sec">
+          <div className="cp-container">
+            <div className="cp-map-card">
+              <iframe
+                title="Sanmati Solution Location Map"
+                src="https://maps.google.com/maps?q=Sun%20Trade%20Center%20Char%20Rasta%20Vapi%20Gujarat&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
             </div>
           </div>
         </section>
 
-      </div>
+        {/* Immediate Support Banner */}
+        <section className="cp-cta-wrap">
+          <div className="cp-container">
+            <div className="cp-cta-banner">
+              <div className="cp-cta-left">
+                <svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+                  <path
+                    d="M10 22v-2a11 11 0 0 1 22 0v2"
+                    stroke="#ffffff"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                  />
+                  <rect x="7" y="20" width="6" height="10" rx="3" fill="#ffffff" />
+                  <rect x="29" y="20" width="6" height="10" rx="3" fill="#ffffff" />
+                  <path
+                    d="M32 30c0 3.5-3.5 5-8 5"
+                    stroke="#ff9124"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <div>
+                  <h3>Need Immediate Support?</h3>
+                  <p>Our team is available to help you anytime.</p>
+                </div>
+              </div>
+
+              <a href="tel:+919023260875" className="cp-btn">
+                Call Now &rarr;
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
       <Footer />
-    </>
+    </div>
   );
 };
 
