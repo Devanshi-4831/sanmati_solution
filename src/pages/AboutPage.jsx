@@ -484,7 +484,7 @@ const AboutPage = () => {
               </div>
               <div className="ap-trust-tag">
                 <span className="ap-trust-icon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <circle cx="12" cy="8.5" r="2.6" fill="#09264f" />
                     <path d="M7.5 18c0-2.5 2-4.2 4.5-4.2s4.5 1.7 4.5 4.2" fill="#09264f" />
                     <circle cx="6.2" cy="10" r="2" fill="#174b82" />

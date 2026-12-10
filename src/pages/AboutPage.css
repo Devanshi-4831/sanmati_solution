@@ -433,13 +433,14 @@
   font-size: 12.5px;
 }
 
-.ap-trust-icon {
+.ap-trust-tag .ap-trust-icon {
   width: 36px;
   height: 36px;
   border-radius: 10px;
   background: #eef4fc;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
 }
 
@@ -700,11 +701,12 @@
   box-shadow: 0 10px 24px rgba(9, 38, 79, 0.07);
   display: grid;
   place-items: center;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
 
 .ap-tech-item:hover {
   transform: translateY(-3px);
+  background: #fadfc4;
   box-shadow: 0 12px 24px rgba(9, 38, 79, 0.1);
 }
 
@@ -840,6 +842,7 @@
   .ap-tech-grid {
     grid-template-columns: repeat(5, 1fr);
   }
+
   .ap-process-grid {
     grid-template-columns: 1fr;
   }
@@ -850,24 +853,30 @@
     grid-template-columns: 1.02fr 0.98fr;
     gap: 24px;
   }
+
   .ap-stats-box {
     grid-template-columns: repeat(4, 1fr);
     gap: 8px;
   }
+
   .ap-stat strong {
     font-size: 22px;
   }
+
   .ap-cards-3 {
     grid-template-columns: repeat(3, 1fr);
     gap: 14px;
   }
+
   .ap-p-card {
     padding: 16px 14px;
   }
+
   .ap-steps {
     grid-template-columns: repeat(4, 1fr);
     gap: 10px;
   }
+
   .ap-step-circle {
     width: 72px;
     height: 72px;
@@ -875,32 +884,40 @@
 }
 
 @media (max-width: 680px) {
+
   .ap-nav-links,
   .ap-nav-cta-desktop {
     display: none;
   }
+
   .ap-mobile-toggle {
     display: inline-flex;
   }
+
   .ap-mobile-menu.open {
     display: flex;
   }
+
   .ap-story-grid,
   .ap-cards-3,
   .ap-footer-grid {
     grid-template-columns: 1fr;
     gap: 12px;
   }
+
   .ap-stats-box {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
   }
+
   .ap-stat:nth-child(2)::after {
     display: none;
   }
+
   .ap-steps {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .ap-steps::before {
     display: none;
   }
@@ -910,51 +927,65 @@
   .ap-container {
     width: calc(100% - 28px);
   }
+
   .ap-hero {
     height: 164px;
   }
+
   .ap-hero-content {
     padding-left: 0;
   }
+
   .ap-story {
     padding: 18px 0 14px;
   }
+
   .ap-story-grid {
     gap: 20px;
   }
+
   .ap-photo-card img {
     height: 220px;
   }
+
   .ap-trust-tag {
     left: 16px;
     bottom: 14px;
     padding: 8px 12px;
   }
+
   .ap-stats-box,
   .ap-steps {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
   }
+
   .ap-stat::after {
     display: none;
   }
+
   .ap-stat strong {
     font-size: 22px;
   }
+
   .ap-step-circle {
     width: 72px;
     height: 72px;
   }
+
   .ap-p-card {
     padding: 16px 14px;
   }
+
   .ap-tech {
     padding: 10px 0 32px;
   }
+
   .ap-tech-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
   }
+
   .ap-tech-item {
     height: 70px;
   }

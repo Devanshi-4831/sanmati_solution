@@ -461,11 +461,12 @@
   box-shadow: 0 8px 20px rgba(9, 38, 79, 0.06);
   display: grid;
   place-items: center;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .mad-tech-item:hover {
   transform: translateY(-3px);
+  background: #fadfc4;
   box-shadow: 0 12px 24px rgba(9, 38, 79, 0.1);
 }
 
