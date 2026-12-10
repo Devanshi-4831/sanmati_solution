@@ -180,3 +180,25 @@ ul {
   transform: translateY(-2px);
   box-shadow: 0 20px 25px -5px rgba(39, 93, 108, 0.4);
 }
+
+/* Global scroll-reveal effect across all pages */
+.sr-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.sr-reveal.sr-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sr-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

@@ -28,7 +28,7 @@
 
 /* Hero */
 .sp-hero {
-  height: 224px;
+  height: 196px;
   background-size: cover;
   background-position: center;
   position: relative;
@@ -79,6 +79,7 @@
   letter-spacing: -0.6px;
   line-height: 1.12;
   margin: 0 0 8px;
+  color: #ffffff;
 }
 
 .sp-hero h1 span,
@@ -105,7 +106,7 @@
   position: relative;
   background: linear-gradient(180deg, #f3f8ff 0%, #f8fbff 42%, #f1f7ff 100%);
   overflow: hidden;
-  padding-bottom: 6px;
+  padding-bottom: 0;
 }
 
 .sp-bg-svg {
@@ -312,7 +313,7 @@
 
 /* CTA Banner */
 .sp-cta-wrap {
-  padding: 4px 0 22px;
+  padding: 4px 0 16px;
   position: relative;
 }
 
@@ -513,7 +514,18 @@
   color: #ff7900;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 960px) and (min-width: 681px) {
+  .sp-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .sp-why-grid {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 680px) {
   .sp-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -529,7 +541,37 @@
 }
 
 @media (max-width: 600px) {
+  .sp-container {
+    width: calc(100% - 28px);
+  }
+  .sp-hero {
+    height: 164px;
+  }
+  .sp-hero-content {
+    padding-left: 0;
+  }
+  .sp-offer {
+    padding: 18px 0 14px;
+  }
   .sp-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .sp-card {
+    padding: 14px 14px;
+  }
+  .sp-why {
+    padding: 12px 0 16px;
+  }
+  .sp-cta-wrap {
+    padding: 4px 0 16px;
+  }
+  .sp-cta-wrap::before,
+  .sp-cta-wrap::after {
+    display: none;
+  }
+  .sp-cta-banner {
+    padding: 14px 16px;
+    gap: 14px;
   }
 }

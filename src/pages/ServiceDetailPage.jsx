@@ -1,388 +1,359 @@
-import React, { useEffect, useRef } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import {
-  Award,
-  Smartphone,
-  Layers,
-  Zap,
-  Globe,
-  Star,
-  Check,
-  ArrowRight,
-  Megaphone,
-  Monitor,
-  ShoppingBag,
-  Cloud,
-  Settings,
-  Palette
-} from 'lucide-react';
-import './MobileAppDevelopment.css'; // Reusing the same styling system
-
-// ─── Data ───────────────────────────────────────────────────────────────────
-import webImg from '../assets/services1/Web Development-.png';
-import mobileImg from '../assets/services1/mobile-app-1.png';
-import reactImg from '../assets/services/react.png';
-import flutterImg from '../assets/services/flutter.png';
-import ecommerceImg from '../assets/services1/e-commerce.png';
-import cloudImg from '../assets/services1/SEO.png';
-import supportImg from '../assets/services1/Testing 3d-compressed.png';
-import uiuxImg from '../assets/services1/graphic-design.png';
-
-// ─── Backgrounds ─────────────────────────────────────────────────────────────
-import heroWeb from '../assets/services1/hero-web-pro.jpg';
-import heroMobile from '../assets/services1/hero-mobile-pro.jpg';
-import heroUIUX from '../assets/services1/hero-uiux-pro.jpg';
-import heroEcommerce from '../assets/services1/hero-ecommerce-pro.jpg';
-import heroCloud from '../assets/services1/hero-cloud-pro.jpg';
-import heroSupport from '../assets/services1/hero-support-pro.jpg';
-import benefitImg from '../assets/about/process-bg.png';
-
-const servicesDetails = {
-  'web-development': {
-    title: 'Web & API Development',
-    badge: 'World class business services',
-    subPill: 'Website & API Development',
-    heroBg: heroWeb,
-    aboutTitle: 'Python Web Development & Api',
-    aboutImg: webImg,
-    aboutText: [
-      'Sanmati Solution is a premier web development company specializing in creating robust, secure, and scalable web applications tailored to the needs of startups, enterprises, and entrepreneurs.',
-      'With expertise in Python and Django, we deliver high-performance web solutions that combine simplicity, flexibility, and scalability. Python\'s versatility and Django\'s powerful framework allow us to build applications that are not only feature-rich but also secure and efficient.'
-    ],
-    features: [
-      { icon: Monitor, title: 'Custom Web Solutions', desc: 'Scalable websites designed to meet your specific business goals.' },
-      { icon: Layers, title: 'Full-Stack Expertise', desc: 'Robust backends and interactive frontends using modern frameworks.' },
-      { icon: Globe, title: 'API Integration', desc: 'Seamlessly connect your platforms with high-performance APIs.' },
-      { icon: Zap, title: 'Speed Optimization', desc: 'Ensuring your site loads instantly on any device.' }
-    ]
-  },
-  'mobile-app-development': {
-    title: 'Mobile Application Development',
-    badge: 'World class business services',
-    subPill: 'Mobile Application Development',
-    heroBg: heroMobile,
-    aboutTitle: 'Android & iOS Application.',
-    aboutImg: mobileImg,
-    aboutText: [
-      'As a premier mobile app development firm, we offer our clients a highly skilled and innovative team of developers. Our expertise spans Native Android and iOS development, ensuring that every solution is perfectly aligned.',
-      'Our team is not only reliable and proficient but also adheres to robust architectural principles while maintaining full transparency throughout the development process.'
-    ],
-    features: [
-      { icon: Smartphone, title: 'Custom Mobile Solutions', desc: 'Tailor-made apps designed to meet your specific business goals.' },
-      { icon: Layers, title: 'Cross-Platform Expertise', desc: 'Develop seamless applications for both iOS and Android.' },
-      { icon: Globe, title: 'Experience-Driven Design', desc: 'Intuitive and engaging UI/UX to ensure high engagement rates.' },
-      { icon: Zap, title: 'Performance-Driven', desc: 'Optimized apps for speed and scalability across all devices.' }
-    ]
-  },
-  'e-commerce-solutions': {
-    title: 'E-commerce Solutions',
-    badge: 'World class business services',
-    subPill: 'E-commerce Development',
-    heroBg: heroEcommerce,
-    aboutTitle: 'Scalable Online Stores',
-    aboutImg: ecommerceImg,
-    aboutText: [
-      'We provide end-to-end e-commerce development services, helping businesses set up robust online stores that drive sales.',
-      'From custom shopping carts to secure payment gateway integrations, we ensure your e-commerce platform is ready for growth.'
-    ],
-    features: [
-      { icon: ShoppingBag, title: 'Store Management', desc: 'Easy-to-use interfaces for managing products and orders.' },
-      { icon: Layers, title: 'Secure Payments', desc: 'Integration with top payment gateways for safe transactions.' },
-      { icon: Globe, title: 'Global Reach', desc: 'Optimize your store for international markets and currencies.' },
-      { icon: Zap, title: 'Conversion Focus', desc: 'Designed to turn visitors into loyal customers.' }
-    ]
-  },
-  'cloud-services': {
-    title: 'Cloud & AWS Services',
-    badge: 'World class business services',
-    subPill: 'Cloud Infrastructure',
-    heroBg: heroCloud,
-    aboutTitle: 'Cloud and AWS Services',
-    aboutImg: cloudImg,
-    aboutText: [
-      'Leverage the power of the cloud to scale your business effortlessly. We specialize in AWS and Azure cloud deployments.',
-      'Our experts handle migration, security, and performance tuning to ensure your cloud infrastructure is efficient and cost-effective.'
-    ],
-    features: [
-      { icon: Cloud, title: 'Cloud Migration', desc: 'Move your legacy systems to the cloud with zero downtime.' },
-      { icon: Layers, title: 'AWS/Azure Expertise', desc: 'Certified professionals managing your cloud environment.' },
-      { icon: Globe, title: 'Scalable Architecture', desc: 'Systems that grow with your user base automatically.' },
-      { icon: Zap, title: 'High Availability', desc: 'Ensuring your services are always online and responsive.' }
-    ]
-  },
-  'it-support': {
-    title: 'IT Support & Maintenance',
-    badge: 'World class business services',
-    subPill: 'IT Managed Services',
-    heroBg: heroSupport,
-    aboutTitle: 'Reliable IT Support',
-    aboutImg: supportImg,
-    aboutText: [
-      'Ensure your business operations never stop with our dedicated IT support and maintenance services.',
-      'We provide proactive monitoring, regular updates, and instant troubleshooting to keep your technology running smooth.'
-    ],
-    features: [
-      { icon: Settings, title: '24/7 Monitoring', desc: 'We watch your systems so you can focus on your business.' },
-      { icon: Layers, title: 'Regular Maintenance', desc: 'System updates and patches to keep everything secure.' },
-      { icon: Globe, title: 'Remote Support', desc: 'Instant help whenever you need it, anywhere in the world.' },
-      { icon: Zap, title: 'Disaster Recovery', desc: 'Robust backup solutions to protect your valuable data.' }
-    ]
-  },
-  'ui-ux-design': {
-    title: 'UI/UX & Graphics Design',
-    badge: 'World class business services',
-    subPill: 'User-Centric Design',
-    heroBg: heroUIUX,
-    aboutTitle: 'Intuitive Digital Design',
-    aboutImg: uiuxImg,
-    aboutText: [
-      'We design digital products that people love to use. Our UI/UX design process is rooted in user research and empathy.',
-      'From wireframes to high-fidelity prototypes, we create visual experiences that are both beautiful and functional.'
-    ],
-    features: [
-      { icon: Palette, title: 'UI Design', desc: 'Visually stunning interfaces that reflect your brand identity.' },
-      { icon: Layers, title: 'UX Research', desc: 'Understanding your users to create meaningful interactions.' },
-      { icon: Globe, title: 'Prototyping', desc: 'Interactive models to test and refine the user journey.' },
-      { icon: Zap, title: 'Design Systems', desc: 'Scalable design components for consistent product growth.' }
-    ]
-  }
-};
+import { SERVICE_ALIASES, SERVICE_DETAILS } from './serviceDetailsData';
+import './MobileAppDevelopmentPage.css';
 
 const ServiceDetailPage = () => {
   const { serviceId } = useParams();
-  const data = servicesDetails[serviceId] || servicesDetails['mobile-app-development'];
-  const revealRefs = useRef([]);
-  revealRefs.current = [];
+  const resolvedKey = SERVICE_ALIASES[serviceId] || serviceId || 'web-development';
+  const data = SERVICE_DETAILS[resolvedKey] || SERVICE_DETAILS['web-development'];
 
-  const addToRefs = (el) => {
-    if (el && !revealRefs.current.includes(el)) {
-      revealRefs.current.push(el);
-    }
-  };
+  const [slideState, setSlideState] = useState({ key: resolvedKey, index: 0 });
+  const projSlide = slideState.key === resolvedKey ? slideState.index : 0;
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('mad-active');
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
-    );
-    revealRefs.current.forEach((ref) => observer.observe(ref));
-    return () => observer.disconnect();
-  }, [serviceId]);
+  }, [resolvedKey]);
 
-  const benefits = [
-    'We deliver customized solutions that align perfectly with your business objectives, ensuring optimal outcomes.',
-    'Our highly experienced professionals bring expertise across various technologies, providing innovative and efficient solutions.',
-    'We prioritize long-term collaboration, offering consistent support and transparent communication to help your business grow.'
-  ];
+  const setProjSlide = (updater) => {
+    setSlideState((prev) => {
+      const current = prev.key === resolvedKey ? prev.index : 0;
+      const next = typeof updater === 'function' ? updater(current) : updater;
+      return { key: resolvedKey, index: next };
+    });
+  };
 
-  const allValueServices = [
-    {
-      id: 'web-development',
-      img: webImg,
-      badge: 'Web',
-      title: 'Web Development',
-      desc: 'Build fast, secure, and scalable websites tailored to your business needs.',
-      to: '/services/web-development'
-    },
-    {
-      id: 'mobile-app-development',
-      img: mobileImg,
-      badge: 'Mobile',
-      title: 'Mobile App Development',
-      desc: 'Develop powerful mobile apps for Android and iOS platforms.',
-      to: '/services/mobile-app-development'
-    },
-    {
-      id: 'e-commerce-solutions',
-      img: ecommerceImg,
-      badge: 'E-commerce',
-      title: 'E-commerce Solutions',
-      desc: 'Launch and grow your online store with smart e-commerce solutions.',
-      to: '/services/e-commerce-solutions'
-    },
-    {
-      id: 'cloud-services',
-      img: cloudImg,
-      badge: 'Cloud',
-      title: 'Cloud Services',
-      desc: 'Leverage cloud technology for better scalability and performance.',
-      to: '/services/cloud-services'
-    },
-    {
-      id: 'it-support',
-      img: supportImg,
-      badge: 'IT Support',
-      title: 'IT Support & Maintenance',
-      desc: 'Ensure your systems run smoothly with reliable IT support services.',
-      to: '/services/it-support'
-    },
-    {
-      id: 'ui-ux-design',
-      img: uiuxImg,
-      badge: 'UI/UX',
-      title: 'UI/UX Design',
-      desc: 'Design visually appealing and user-friendly digital experiences.',
-      to: '/services/ui-ux-design'
-    }
-  ];
-
-
-  // Filter out the current service, shuffle randomly, and take 3 others
-  const valueServices = allValueServices
-    .filter(svc => svc.id !== serviceId)
-    .sort(() => 0.5 - Math.random())
-    .slice(0, 3);
+  const currentProjects = data.projectSlides[projSlide % data.projectSlides.length];
 
   return (
-    <>
-      <Navbar darkText={true} />
-      <div className="mad-page-wrap">
-        
-        {/* HERO SECTION (Dynamic Background) */}
-        <section className="mad-hero" style={{ backgroundImage: `url(${data.heroBg})` }}>
-          <div className="mad-hero-overlay" />
-          <div className="container">
-            <div className="mad-hero-content mad-reveal-up" ref={addToRefs}>
-              <span className="mad-hero-badge">
-                <Megaphone size={13} />
-                {data.badge}
-              </span>
-              <h1 className="mad-hero-title">{data.title}</h1>
-            </div>
+    <div className="mad-root">
+      <Navbar />
+
+      {/* Hero */}
+      <section
+        className="mad-hero"
+        style={{
+          backgroundImage: `linear-gradient(90deg, rgba(6, 28, 62, 0.90) 0%, rgba(7, 34, 72, 0.60) 52%, rgba(10, 42, 86, 0.16) 100%), url('/img/bg.png')`,
+        }}
+      >
+        <svg className="mad-hero-decor" viewBox="0 0 1440 196" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="1440,120 1370,196 1440,196" fill="#ff7900" />
+        </svg>
+
+        <div className="mad-container mad-hero-content">
+          <div className="mad-crumb">
+            <Link to="/">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9.5z" fill="#ffffff" />
+              </svg>
+              Home
+            </Link>
+            <span>&rsaquo;</span>
+            <Link to="/services">Services</Link>
+            <span>&rsaquo;</span>
+            <span>{data.breadcrumb}</span>
           </div>
-          <div className="mad-wave-wrap">
-            <svg xmlns="http://www.w3.org/2000/svg" className="mad-wave-svg" viewBox="0 180 2500 200" fill="#ffffffff" preserveAspectRatio="none">
-              <path>
-                <animate attributeName="d" dur="5s"
-                  values="M 0 250 C 1200 400 1200 50 3000 250 L 3000 550 L 0 550 L 0 250;
-                        M 0 250 C 400 50 400 400 3000 250 L 3000 550 L 0 550 L 0 250;
-                        M 0 250 C 1200 400 1200 50 3000 250 L 3000 550 L 0 550 L 0 250"
-                  repeatCount="indefinite" />
-              </path>
-            </svg>
+
+          <h1>
+            {data.heroWhite} <span>{data.heroOrange}</span>
+          </h1>
+          <p>{data.heroSubtitle}</p>
+          <div className="mad-hero-rule" />
+        </div>
+      </section>
+
+      {/* Main Content */}
+      <main className="mad-main-bg">
+        <svg className="mad-bg-svg" viewBox="0 0 1440 1600" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="sdTopGlow" cx="76%" cy="14%" r="28%">
+              <stop offset="0%" stopColor="#d7e8ff" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id="sdMidPeach" cx="6%" cy="28%" r="18%">
+              <stop offset="0%" stopColor="#ffd7b0" stopOpacity="0.38" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id="sdLowerBlue" cx="85%" cy="74%" r="28%">
+              <stop offset="0%" stopColor="#dcebff" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="1440" height="1600" fill="url(#sdTopGlow)" />
+          <rect width="1440" height="1600" fill="url(#sdMidPeach)" />
+          <rect width="1440" height="1600" fill="url(#sdLowerBlue)" />
+        </svg>
+
+        {/* Intro Showcase */}
+        <section className="mad-intro">
+          <div className="mad-container mad-intro-grid">
+            <div>
+              <span className="mad-pill">
+                <i />
+                Our Service
+              </span>
+              <h2>
+                {data.introTitleParts[0]}
+                <br />
+                {data.introTitleParts[1]}
+                <span className="mad-orange-txt">{data.introTitleParts[2]}</span>
+                {data.introTitleParts[3] || ''}
+              </h2>
+              <p>{data.introDesc}</p>
+
+              <div className="mad-intro-actions">
+                <Link to="/contact" className="mad-btn-orange">
+                  Get Started &rarr;
+                </Link>
+                <Link to="/contact" className="mad-btn-outline">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8A2.5 2.5 0 0 1 17.5 16H10l-4.5 4v-4H6.5A2.5 2.5 0 0 1 4 13.5v-8z"
+                      fill="#09264f"
+                    />
+                  </svg>
+                  Let&apos;s Talk
+                </Link>
+              </div>
+            </div>
+
+            <div className="mad-showcase-wrap">
+              <img src={data.showcaseImg} alt={data.breadcrumb} />
+            </div>
           </div>
         </section>
 
-        {/* ABOUT SECTION (Transparent Image style) */}
-        <section className="mad-about">
-          <div className="container">
-            <div className="mad-about-grid">
-              <div className="mad-about-img-col mad-reveal-left" ref={addToRefs}>
-                <div className="mad-img-wrap">
-                  <img src={data.aboutImg} alt={data.aboutTitle} />
-                  <div className="mad-float-badge mad-float-anim">
-                    <div className="mad-float-badge-inner">
-                      <span className="mad-float-num">4</span>
-                      <span className="mad-float-label">Years of<br />experience</span>
-                    </div>
-                    <div className="mad-float-circle" />
+        {/* Key Features */}
+        <section className="mad-features">
+          <div className="mad-container">
+            <div className="mad-eyebrow-line centered">Key Features</div>
+            <h2 className="mad-section-title">
+              {data.featuresHeading[0]}
+              <span className="mad-orange-txt">{data.featuresHeading[1]}</span>
+              {data.featuresHeading[2]}
+            </h2>
+
+            <div className="mad-feat-grid">
+              {data.features.map((feat) => (
+                <article className="mad-feat-card" key={feat.title}>
+                  <div className="mad-feat-ico" style={{ background: feat.bg }}>
+                    {feat.icon}
                   </div>
+                  <h3>{feat.title}</h3>
+                  <p>{feat.desc}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Our Process */}
+        <section className="mad-process">
+          <div className="mad-container mad-process-grid">
+            <div className="mad-process-intro">
+              <div className="mad-eyebrow-line">Our Process</div>
+              <h2>
+                {data.processTitle[0]}
+                <br />
+                {data.processTitle[1]}
+              </h2>
+              <p>{data.processDesc}</p>
+              <Link to="/contact" className="mad-btn-orange">
+                Learn More &rarr;
+              </Link>
+            </div>
+
+            <div className="mad-steps">
+              {data.steps.map((step) => (
+                <div className="mad-step" key={step.num}>
+                  <div className="mad-step-circle-wrap">
+                    <div className="mad-step-circle">{step.icon}</div>
+                    <span className="mad-step-num">{step.num}</span>
+                  </div>
+                  <h4>{step.title}</h4>
+                  <small>{step.desc}</small>
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Explore Recent Projects */}
+        <section className="mad-projects">
+          <div className="mad-container mad-projects-grid">
+            <div className="mad-projects-intro">
+              <div className="mad-eyebrow-line">Our Work</div>
+              <h2>
+                {data.projectsTitle[0]}
+                <br />
+                {data.projectsTitle[1]}
+              </h2>
+              <p>{data.projectsDesc}</p>
+              <Link to="/services" className="mad-btn-dark">
+                View All Projects &rarr;
+              </Link>
+            </div>
+
+            <div>
+              <div className="mad-slider-wrap">
+                <button
+                  type="button"
+                  className="mad-slider-arrow"
+                  aria-label="Previous projects"
+                  onClick={() =>
+                    setProjSlide(
+                      (prev) => (prev - 1 + data.projectSlides.length) % data.projectSlides.length
+                    )
+                  }
+                >
+                  &lsaquo;
+                </button>
+
+                <div className="mad-proj-cards">
+                  {currentProjects.map((proj) => (
+                    <article className="mad-proj-card" key={proj.title}>
+                      <div className="mad-proj-thumb" style={{ background: proj.bg }}>
+                        <svg viewBox="0 0 260 132" width="100%" height="100%" aria-hidden="true">
+                          <rect x="26" y="16" width="208" height="102" rx="10" fill="#0f172a" />
+                          <rect x="32" y="22" width="196" height="90" rx="5" fill="#ffffff" />
+                          <rect x="42" y="30" width="60" height="8" rx="3" fill={proj.accent} />
+                          <rect x="42" y="46" width="176" height="24" rx="4" fill={proj.accent} opacity="0.16" />
+                          <rect x="42" y="78" width="52" height="24" rx="4" fill="#f1f5f9" />
+                          <rect x="102" y="78" width="52" height="24" rx="4" fill="#f1f5f9" />
+                          <rect x="162" y="78" width="56" height="24" rx="4" fill={proj.accent} opacity="0.24" />
+                        </svg>
+                      </div>
+                      <div className="mad-proj-meta">
+                        <h4>{proj.title}</h4>
+                        <span>{proj.type}</span>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  className="mad-slider-arrow"
+                  aria-label="Next projects"
+                  onClick={() => setProjSlide((prev) => (prev + 1) % data.projectSlides.length)}
+                >
+                  &rsaquo;
+                </button>
               </div>
-              <div className="mad-about-text-col mad-reveal-right" ref={addToRefs}>
-                <span className="mad-sub-pill">
-                  <Award size={15} />
-                  {data.subPill}
-                </span>
-                <h2 className="mad-section-title">{data.title}</h2>
-                {data.aboutText.map((p, i) => (
-                  <p key={i} className="mad-body-text">{p}</p>
+
+              <div className="mad-dots">
+                {data.projectSlides.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    aria-label={`Project slide ${idx + 1}`}
+                    className={`mad-dot${projSlide === idx ? ' active' : ''}`}
+                    onClick={() => setProjSlide(idx)}
+                  />
                 ))}
               </div>
             </div>
           </div>
         </section>
 
-        {/* STRATEGIC IMPACT SECTION */}
-        <section className="mad-impact">
-          <div className="container">
-            <div className="mad-section-head mad-reveal-up" ref={addToRefs}>
-              <h2 className="mad-impact-title">The Strategic Impact of a Business Planning Expert for Your Success</h2>
-            </div>
-            <div className="mad-features-grid">
-              {data.features.map((item, idx) => (
-                <div className="mad-feature-card mad-reveal-up" ref={addToRefs} key={idx} style={{ transitionDelay: `${idx * 0.12}s` }}>
-                  <div className="mad-feature-icon"><item.icon size={46} strokeWidth={1.5} /></div>
-                  <h4 className="mad-feature-title">{item.title}</h4>
-                  <p className="mad-feature-desc">{item.desc}</p>
-                  <div className="mad-feature-fill" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* BENEFITS & CTA */}
-        <section className="mad-benefits">
-          <div className="container">
-            <div className="mad-benefits-grid">
-              <div className="mad-benefits-text mad-reveal-left" ref={addToRefs}>
-                <span className="mad-sub-pill"><Check size={15} /> Services benefits</span>
-                <h2 className="mad-section-title">Benefits of business planning services.</h2>
-                <ul className="mad-benefits-list">
-                  {benefits.map((text, i) => (
-                    <li key={i} className="mad-benefit-item">
-                      <span className="mad-benefit-check"><Check size={13} /></span>
-                      <span className="mad-benefit-text">{text}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="mad-benefits-img mad-reveal-right" ref={addToRefs}>
-                <div className="mad-benefit-img-wrap">
-                  <img src={benefitImg} alt="Benefits" />
-                </div>
+        {/* Our Technology Stack + CTA */}
+        <section className="mad-bottom-pair">
+          <div className="mad-container mad-bottom-pair-grid">
+            <div className="mad-tech-card">
+              <h2>
+                Our <span className="mad-orange-txt">Technology</span> Stack
+              </h2>
+              <p>{data.techDesc}</p>
+              <div
+                className="mad-tech-row"
+                style={{ gridTemplateColumns: `repeat(${data.techStack.length}, 1fr)` }}
+              >
+                {data.techStack.map((tech) => (
+                  <div
+                    className="mad-tech-tile"
+                    key={tech.name}
+                    title={tech.name}
+                    aria-label={tech.name}
+                  >
+                    {tech.icon}
+                  </div>
+                ))}
               </div>
             </div>
-            <div className="mad-cta-bar mad-reveal-up" ref={addToRefs}>
-              <h3 className="mad-cta-title">Schedule Your Business Consultation with us Today!</h3>
-              <Link to="/contact" className="mad-cta-btn">Free consultation <ArrowRight size={17} /></Link>
+
+            <div className="mad-cta-card">
+              <div>
+                <h3>
+                  {data.ctaTitle[0]}
+                  <br />
+                  {data.ctaTitle[1]}
+                </h3>
+                <p>{data.ctaDesc}</p>
+              </div>
+              <div>
+                <Link to="/contact" className="mad-btn-orange">
+                  Contact Us &rarr;
+                </Link>
+              </div>
+              <svg className="mad-cta-plane" viewBox="0 0 115 155" fill="none" aria-hidden="true">
+                <defs>
+                  <mask id="sdCtaTrailMask">
+                    <path
+                      d="M4 142C14 137 32 128 48 112C68 92 64 58 44 62C22 66 32 94 56 80C78 66 68 38 94 18"
+                      stroke="#ffffff"
+                      strokeWidth="5"
+                      strokeLinecap="round"
+                      pathLength="100"
+                      strokeDasharray="100"
+                      strokeDashoffset="100"
+                    >
+                      <animate
+                        attributeName="stroke-dashoffset"
+                        values="100;0;0"
+                        keyTimes="0;0.545;1"
+                        dur="4.4s"
+                        repeatCount="indefinite"
+                        calcMode="spline"
+                        keySplines="0.42 0 0.58 1;0 0 1 1"
+                      />
+                    </path>
+                  </mask>
+                </defs>
+                <path
+                  id="sdCtaPlanePath"
+                  d="M4 142C14 137 32 128 48 112C68 92 64 58 44 62C22 66 32 94 56 80C78 66 68 38 94 18"
+                  stroke="#6ea8fe"
+                  strokeOpacity="0.55"
+                  strokeWidth="1.6"
+                  strokeDasharray="4 4"
+                  strokeLinecap="round"
+                  mask="url(#sdCtaTrailMask)"
+                />
+                <g className="mad-cta-plane-cycle">
+                  <path d="M13 0L-9 -8.5L-5.5 0L-9 8.5Z" fill="#f58200" />
+                  <path d="M-5.5 0L13 0" stroke="#ffffff" strokeWidth="1.3" strokeLinecap="round" />
+                  <animateMotion
+                    dur="4.4s"
+                    repeatCount="indefinite"
+                    rotate="auto"
+                    keyPoints="0;1;1"
+                    keyTimes="0;0.545;1"
+                    calcMode="spline"
+                    keySplines="0.42 0 0.58 1;0 0 1 1"
+                  >
+                    <mpath href="#sdCtaPlanePath" />
+                  </animateMotion>
+                </g>
+              </svg>
             </div>
           </div>
         </section>
+      </main>
 
-        {/* VALUE-ADDED SERVICES (SUB SERVICES) */}
-        <section className="mad-value">
-          <div className="container">
-            <div className="mad-section-head mad-reveal-up" ref={addToRefs}>
-              <h2 className="mad-value-title">Our Value-Added Services</h2>
-            </div>
-            <div className="mad-value-grid">
-              {valueServices.map((svc, idx) => (
-                <div className="mad-value-card mad-reveal-up" ref={addToRefs} key={idx} style={{ transitionDelay: `${idx * 0.12}s` }}>
-                  <div className="mad-card-img-area">
-                    <img src={svc.img} alt={svc.title} />
-                    <span className="mad-card-badge">{svc.badge}</span>
-                  </div>
-                  <div className="mad-card-body">
-                    <h4 className="mad-card-title">{svc.title}</h4>
-                    <p className="mad-card-desc">{svc.desc}</p>
-                    <div className="mad-card-footer">
-                      <Link to={svc.to} className="mad-explore-link">
-                        <span>Explore services</span>
-                        <ArrowRight size={15} />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-         
-        </section>
-
-      </div>
       <Footer />
-    </>
+    </div>
   );
 };
 

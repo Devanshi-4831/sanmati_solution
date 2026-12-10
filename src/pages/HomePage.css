@@ -1418,6 +1418,16 @@
 }
 
 /* ================= RESPONSIVE ================= */
+@media (max-width: 1360px) and (min-width: 1101px) {
+  .hp-hero-wave-left {
+    width: 60px;
+    height: 270px;
+  }
+  .hp-container.hp-hero-inner {
+    padding-left: 84px;
+  }
+}
+
 @media (max-width: 1100px) {
   .hp-container {
     padding: 0 28px;
@@ -1449,7 +1459,65 @@
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1100px) and (min-width: 681px) {
+  .hp-hero-wave-left {
+    width: 52px;
+    height: 250px;
+  }
+  .hp-container.hp-hero-inner {
+    padding-left: 72px;
+  }
+}
+
+@media (max-width: 960px) and (min-width: 681px) {
+  .hp-hero h1 {
+    font-size: 34px;
+  }
+  .hp-tech-cluster {
+    gap: 10px;
+    margin-right: 0;
+    margin-top: -70px;
+  }
+  .hp-service-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .hp-about-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .hp-about-stats-card {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 20px 24px;
+    align-items: center;
+  }
+  .hp-about-stat-row {
+    justify-content: center;
+  }
+  .hp-triple-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .hp-why-icons-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .hp-testi-cards-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 850px) and (min-width: 681px) {
+  .hp-service-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+}
+
+@media (max-width: 680px) {
   .hp-nav,
   .hp-header-cta {
     display: none;
@@ -1458,62 +1526,69 @@
     display: inline-flex;
   }
   .hp-mobile-menu {
-    position: absolute;
-    top: 76px;
+    position: fixed;
+    top: 64px;
     left: 0;
     right: 0;
     background: #ffffff;
-    padding: 16px 24px 22px;
+    padding: 16px 20px 20px;
     box-shadow: 0 14px 30px rgba(6, 41, 90, 0.14);
     display: flex;
     flex-direction: column;
     gap: 12px;
-    z-index: 90;
+    z-index: 95;
+  }
+  .hp-hero-wave-left,
+  .hp-hero-wave-right {
+    display: none;
+  }
+  .hp-hero-gradient {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(244, 248, 255, 0.9) 68%,
+      rgba(244, 248, 255, 0.78) 100%
+    );
+  }
+  .hp-hero {
+    padding: 20px 0 36px;
   }
   .hp-hero-inner {
     flex-direction: column;
     align-items: flex-start;
   }
   .hp-tech-cluster {
-    margin: 8px 0 0;
+    margin: 12px 0 0;
   }
   .hp-tech-card:nth-child(n) {
     margin-top: 0;
   }
   .hp-about-grid {
     grid-template-columns: 1fr;
-    gap: 26px;
+    gap: 20px;
   }
   .hp-about-media img {
     width: 100%;
     margin-left: 0;
   }
-  .hp-why-navy-bg {
-    display: none;
+  .hp-triple-section {
+    padding: 24px 0;
   }
-  .hp-why-inner {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 20px 0;
-  }
-  .hp-why-left {
-    background: linear-gradient(135deg, #07326c, #04214a);
-    border-radius: 18px;
-    padding: 22px 24px;
-  }
-  .hp-why-features {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    padding: 12px 0 4px;
-  }
-  .hp-why-item {
-    border-right: none;
-  }
-  .hp-stats-pill {
+  .hp-triple-grid {
     grid-template-columns: 1fr;
     gap: 18px;
   }
-  .hp-testi-slide {
+  .hp-why-col,
+  .hp-testi-box {
+    min-width: 0;
+    width: 100%;
+  }
+  .hp-why-inner {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 16px 0;
+  }
+  .hp-testi-cards-pair {
     grid-template-columns: 1fr;
   }
   .hp-footer-grid {
@@ -1521,21 +1596,57 @@
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 600px) {
   .hp-container {
-    padding: 0 18px;
+    padding: 0 14px;
+  }
+  .hp-hero {
+    padding: 16px 0 30px;
   }
   .hp-hero h1 {
-    font-size: 31px;
+    font-size: 28px;
+  }
+  .hp-services,
+  .hp-about,
+  .hp-projects,
+  .hp-why-section {
+    padding-top: 22px;
+    padding-bottom: 22px;
+  }
+  .hp-triple-section {
+    padding: 20px 0 10px;
+  }
+  .hp-contact-section {
+    padding: 8px 0 20px;
   }
   .hp-service-grid,
   .hp-footer-grid,
-  .hp-why-features,
   .hp-projects-slide {
     grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .hp-service-card {
+    padding: 14px;
+  }
+  .hp-why-icons-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .hp-why-badge-item {
+    padding: 12px 10px;
+  }
+  .hp-testi-box {
+    padding: 16px 14px;
+  }
+  .hp-contact-pill {
+    border-radius: 20px;
+    padding: 18px 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
   }
   .hp-tech-card {
-    width: 54px;
-    height: 54px;
+    width: 52px;
+    height: 52px;
   }
 }

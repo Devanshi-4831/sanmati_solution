@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+﻿import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -14,19 +14,19 @@ const OFFER_SERVICES = [
   {
     title: 'Mobile App Development',
     description: 'Powerful mobile apps for Android & iOS.',
-    to: '/mobileappdevelopment',
+    to: '/services/mobile-app-development',
     iconSrc: '/img/services/1.png',
   },
   {
     title: 'E-commerce Solutions',
     description: 'Build your online store with smart solutions.',
-    to: '/services/e-commerce',
+    to: '/services/e-commerce-solutions',
     iconSrc: '/img/services/3.png',
   },
   {
     title: 'Cloud Services',
     description: 'Leverage cloud technology for better performance.',
-    to: '/services/cloud',
+    to: '/services/cloud-services',
     iconSrc: '/img/services/4.png',
   },
   {
@@ -38,7 +38,7 @@ const OFFER_SERVICES = [
   {
     title: 'UI/UX Design',
     description: 'Design visually appealing and user-friendly interfaces.',
-    to: '/services/ui-ux',
+    to: '/services/ui-ux-design',
     iconSrc: '/img/services/6.png',
   },
 ];
@@ -256,7 +256,6 @@ const ServicesPage = () => {
         </section>
       </main>
 
-      {/* Footer */}
       <Footer />
     </div>
   );

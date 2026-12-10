@@ -198,7 +198,7 @@
 
 /* Hero */
 .ap-hero {
-  height: 232px;
+  height: 196px;
   background-size: cover;
   background-position: center;
   position: relative;
@@ -249,11 +249,12 @@
 }
 
 .ap-hero h1 {
-  font-size: clamp(34px, 4.2vw, 46px);
+  font-size: clamp(32px, 4vw, 44px);
   font-weight: 800;
   letter-spacing: -0.6px;
   line-height: 1.12;
   margin: 0 0 8px;
+  color: #ffffff;
 }
 
 .ap-hero h1 span {
@@ -303,7 +304,7 @@
 
 /* Story */
 .ap-story {
-  padding: 46px 0 22px;
+  padding: 26px 0 22px;
   position: relative;
 }
 
@@ -844,7 +845,36 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) and (min-width: 681px) {
+  .ap-story-grid {
+    grid-template-columns: 1.02fr 0.98fr;
+    gap: 24px;
+  }
+  .ap-stats-box {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .ap-stat strong {
+    font-size: 22px;
+  }
+  .ap-cards-3 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .ap-p-card {
+    padding: 16px 14px;
+  }
+  .ap-steps {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .ap-step-circle {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+@media (max-width: 680px) {
   .ap-nav-links,
   .ap-nav-cta-desktop {
     display: none;
@@ -859,6 +889,7 @@
   .ap-cards-3,
   .ap-footer-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
   .ap-stats-box {
     grid-template-columns: repeat(2, 1fr);
@@ -876,14 +907,55 @@
 }
 
 @media (max-width: 560px) {
+  .ap-container {
+    width: calc(100% - 28px);
+  }
+  .ap-hero {
+    height: 164px;
+  }
+  .ap-hero-content {
+    padding-left: 0;
+  }
+  .ap-story {
+    padding: 18px 0 14px;
+  }
+  .ap-story-grid {
+    gap: 20px;
+  }
+  .ap-photo-card img {
+    height: 220px;
+  }
+  .ap-trust-tag {
+    left: 16px;
+    bottom: 14px;
+    padding: 8px 12px;
+  }
   .ap-stats-box,
   .ap-steps {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
   .ap-stat::after {
     display: none;
   }
+  .ap-stat strong {
+    font-size: 22px;
+  }
+  .ap-step-circle {
+    width: 72px;
+    height: 72px;
+  }
+  .ap-p-card {
+    padding: 16px 14px;
+  }
+  .ap-tech {
+    padding: 10px 0 32px;
+  }
   .ap-tech-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .ap-tech-item {
+    height: 70px;
   }
 }
