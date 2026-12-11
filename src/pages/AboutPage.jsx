@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { useSiteData } from '../context/SiteDataContext';
 import './AboutPage.css';
 
 const PURPOSE_CARDS = [
@@ -323,6 +324,15 @@ const TECH_STACK = [
 ];
 
 const AboutPage = () => {
+  const { content } = useSiteData();
+  const aboutPage = content?.aboutPage || {};
+  const stats = content?.about?.stats || [];
+  const purposeOverrides = {
+    Mission: aboutPage.mission,
+    Vision: aboutPage.vision,
+    Values: aboutPage.values,
+  };
+
   return (
     <div className="ap-root">
       <Navbar />
@@ -364,7 +374,7 @@ const AboutPage = () => {
           <h1>
             About <span>Us</span>
           </h1>
-          <p>Innovating Today. Building a Better Tomorrow.</p>
+          <p>{aboutPage.heroSubtitle || 'Innovating Today. Building a Better Tomorrow.'}</p>
           <div className="ap-hero-rule" />
         </div>
       </section>
@@ -456,13 +466,12 @@ const AboutPage = () => {
                 Who We <span>Are?</span>
               </h2>
               <p>
-                Sanmati Solution is a forward-thinking IT company dedicated to delivering innovative
-                and reliable technology solutions. We help businesses grow, streamline operations,
-                and achieve their digital goals with modern web, mobile and software solutions.
+                {aboutPage.storyParagraph1 ||
+                  'Sanmati Solution is a forward-thinking IT company dedicated to delivering innovative and reliable technology solutions. We help businesses grow, streamline operations, and achieve their digital goals with modern web, mobile and software solutions.'}
               </p>
               <p>
-                With a passion for technology and a commitment to excellence, we turn ideas into
-                powerful digital experiences.
+                {aboutPage.storyParagraph2 ||
+                  'With a passion for technology and a commitment to excellence, we turn ideas into powerful digital experiences.'}
               </p>
               <Link to="/services" className="ap-btn">
                 Know More
@@ -516,8 +525,8 @@ const AboutPage = () => {
                   <path d="M31.5 25c0-3-2-4.8-4.8-4.8" stroke="#275694" strokeWidth="2.6" strokeLinecap="round" />
                 </svg>
                 <div>
-                  <strong>100+</strong>
-                  <span>Happy Clients</span>
+                  <strong>{stats[0]?.value || '100+'}</strong>
+                  <span>{stats[0]?.label || 'Happy Clients'}</span>
                 </div>
               </div>
 
@@ -531,8 +540,8 @@ const AboutPage = () => {
                   <path d="M10.5 22.5L7 29l6.5-3.5" stroke="#0d3163" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 <div>
-                  <strong>500+</strong>
-                  <span>Projects Completed</span>
+                  <strong>{stats[1]?.value || '500+'}</strong>
+                  <span>{stats[1]?.label || 'Projects Completed'}</span>
                 </div>
               </div>
 
@@ -548,8 +557,8 @@ const AboutPage = () => {
                   <path d="M18 22v5M13 28h10" stroke="#0d3163" strokeWidth="2.6" strokeLinecap="round" />
                 </svg>
                 <div>
-                  <strong>4+</strong>
-                  <span>Years of Experience</span>
+                  <strong>{stats[2]?.value || '4+'}</strong>
+                  <span>{stats[2]?.label || 'Years of Experience'}</span>
                 </div>
               </div>
 
@@ -564,8 +573,8 @@ const AboutPage = () => {
                   />
                 </svg>
                 <div>
-                  <strong>Worldwide</strong>
-                  <span>Projects</span>
+                  <strong>{stats[3]?.value || 'Worldwide'}</strong>
+                  <span>{stats[3]?.label || 'Projects'}</span>
                 </div>
               </div>
             </div>
@@ -596,7 +605,7 @@ const AboutPage = () => {
                 <h3>
                   {card.prefix} <span>{card.highlight}</span>
                 </h3>
-                <p>{card.description}</p>
+                <p>{purposeOverrides[card.highlight] || card.description}</p>
               </article>
             ))}
           </div>

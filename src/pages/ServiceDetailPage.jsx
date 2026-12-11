@@ -3,12 +3,81 @@ import { Link, useParams } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { SERVICE_ALIASES, SERVICE_DETAILS } from './serviceDetailsData';
+import { useSiteData } from '../context/SiteDataContext';
 import './MobileAppDevelopmentPage.css';
+
+const ALL_TECH_ICONS = Object.values(SERVICE_DETAILS).reduce((acc, item) => {
+  (item.techStack || []).forEach((t) => {
+    if (!acc[t.name.toLowerCase()]) acc[t.name.toLowerCase()] = t.icon;
+  });
+  return acc;
+}, {});
 
 const ServiceDetailPage = () => {
   const { serviceId } = useParams();
+  const { services } = useSiteData();
   const resolvedKey = SERVICE_ALIASES[serviceId] || serviceId || 'web-development';
-  const data = SERVICE_DETAILS[resolvedKey] || SERVICE_DETAILS['web-development'];
+  const baseData = SERVICE_DETAILS[resolvedKey] || SERVICE_DETAILS['web-development'];
+
+  const dbService = services.find(
+    (s) => s.slug === resolvedKey || s.slug === serviceId || s.link === `/services/${serviceId}`
+  );
+  const dbDetail = dbService?.detail || {};
+
+  const projectSlides = React.useMemo(() => {
+    if (Array.isArray(dbDetail.projects) && dbDetail.projects.length > 0) {
+      const slides = [];
+      for (let i = 0; i < dbDetail.projects.length; i += 3) {
+        slides.push(dbDetail.projects.slice(i, i + 3));
+      }
+      return slides;
+    }
+    return baseData.projectSlides;
+  }, [dbDetail.projects, baseData.projectSlides]);
+
+  const techStack = React.useMemo(() => {
+    if (Array.isArray(dbDetail.techStack) && dbDetail.techStack.length > 0) {
+      return dbDetail.techStack.slice(0, 7).map((t) => ({
+        name: t.name,
+        icon: t.imageUrl ? (
+          <img
+            src={t.imageUrl}
+            alt={t.name}
+            style={{ width: 46, height: 46, objectFit: 'contain', display: 'block' }}
+          />
+        ) : (
+          ALL_TECH_ICONS[t.name.toLowerCase()] || (
+            <span style={{ fontWeight: 800, fontSize: 13, color: '#09264f' }}>{t.name}</span>
+          )
+        ),
+      }));
+    }
+    return baseData.techStack;
+  }, [dbDetail.techStack, baseData.techStack]);
+
+  const features = React.useMemo(() => {
+    if (Array.isArray(dbDetail.features) && dbDetail.features.length > 0) {
+      return dbDetail.features.slice(0, 5).map((f, i) => ({
+        ...(baseData.features[i % baseData.features.length] || baseData.features[0]),
+        title: f.title,
+        desc: f.desc,
+      }));
+    }
+    return baseData.features;
+  }, [dbDetail.features, baseData.features]);
+
+  const data = {
+    ...baseData,
+    heroSubtitle: dbDetail.heroSubtitle || baseData.heroSubtitle,
+    introDesc: dbDetail.introDesc || baseData.introDesc,
+    showcaseImg: dbDetail.showcaseImg || baseData.showcaseImg,
+    features,
+    projectsDesc: dbDetail.projectsDesc || baseData.projectsDesc,
+    projectSlides,
+    techDesc: dbDetail.techDesc || baseData.techDesc,
+    techStack,
+    ctaDesc: dbDetail.ctaDesc || baseData.ctaDesc,
+  };
 
   const [slideState, setSlideState] = useState({ key: resolvedKey, index: 0 });
   const projSlide = slideState.key === resolvedKey ? slideState.index : 0;
@@ -214,16 +283,24 @@ const ServiceDetailPage = () => {
                 <div className="mad-proj-cards">
                   {currentProjects.map((proj) => (
                     <article className="mad-proj-card" key={proj.title}>
-                      <div className="mad-proj-thumb" style={{ background: proj.bg }}>
-                        <svg viewBox="0 0 260 132" width="100%" height="100%" aria-hidden="true">
-                          <rect x="26" y="16" width="208" height="102" rx="10" fill="#0f172a" />
-                          <rect x="32" y="22" width="196" height="90" rx="5" fill="#ffffff" />
-                          <rect x="42" y="30" width="60" height="8" rx="3" fill={proj.accent} />
-                          <rect x="42" y="46" width="176" height="24" rx="4" fill={proj.accent} opacity="0.16" />
-                          <rect x="42" y="78" width="52" height="24" rx="4" fill="#f1f5f9" />
-                          <rect x="102" y="78" width="52" height="24" rx="4" fill="#f1f5f9" />
-                          <rect x="162" y="78" width="56" height="24" rx="4" fill={proj.accent} opacity="0.24" />
-                        </svg>
+                      <div className="mad-proj-thumb" style={{ background: proj.bg || '#eef4ff' }}>
+                        {proj.imageUrl ? (
+                          <img
+                            src={proj.imageUrl}
+                            alt={proj.title}
+                            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                          />
+                        ) : (
+                          <svg viewBox="0 0 260 132" width="100%" height="100%" aria-hidden="true">
+                            <rect x="26" y="16" width="208" height="102" rx="10" fill="#0f172a" />
+                            <rect x="32" y="22" width="196" height="90" rx="5" fill="#ffffff" />
+                            <rect x="42" y="30" width="60" height="8" rx="3" fill={proj.accent || '#2563eb'} />
+                            <rect x="42" y="46" width="176" height="24" rx="4" fill={proj.accent || '#2563eb'} opacity="0.16" />
+                            <rect x="42" y="78" width="52" height="24" rx="4" fill="#f1f5f9" />
+                            <rect x="102" y="78" width="52" height="24" rx="4" fill="#f1f5f9" />
+                            <rect x="162" y="78" width="56" height="24" rx="4" fill={proj.accent || '#2563eb'} opacity="0.24" />
+                          </svg>
+                        )}
                       </div>
                       <div className="mad-proj-meta">
                         <h4>{proj.title}</h4>

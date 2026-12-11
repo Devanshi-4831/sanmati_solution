@@ -1,8 +1,17 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useSiteData } from '../context/SiteDataContext';
 import './Footer.css';
 
 const Footer = () => {
+  const { content, services } = useSiteData();
+  const contact = content?.contact || {};
+  const footer = content?.footer || {};
+  const phone = contact.phone || '+91 90232 60875';
+  const email = contact.email || 'sanmatisolution@gmail.com';
+  const address = contact.address
+    ? `${contact.address}, ${contact.addressCountry || 'Gujarat, India'}`
+    : 'A/321, Sun Trade Center, Near Gujarat Gas, Char Rasta, Vapi - 396195, Gujarat, India';
   return (
     <footer className="sn-footer">
       <svg
@@ -24,7 +33,7 @@ const Footer = () => {
               className="sn-footer-logo"
             />
           </Link>
-          <p>Innovative IT Solutions for a smarter tomorrow.</p>
+          <p>{footer.tagline || 'Innovative IT Solutions for a smarter tomorrow.'}</p>
 
           <div className="sn-social-row">
             <a
@@ -94,12 +103,22 @@ const Footer = () => {
 
         <div className="sn-footer-col">
           <h3>Our Services</h3>
-          <Link to="/services/web-development">Web Development</Link>
-          <Link to="/mobileappdevelopment">Mobile App Development</Link>
-          <Link to="/services/e-commerce">E-Commerce Solutions</Link>
-          <Link to="/services/cloud">Cloud Services</Link>
-          <Link to="/services/it-support">IT Support &amp; Maintenance</Link>
-          <Link to="/services/ui-ux">UI/UX Design</Link>
+          {services.length > 0 ? (
+            services.map((svc) => (
+              <Link key={svc._id || svc.slug} to={svc.link}>
+                {svc.title}
+              </Link>
+            ))
+          ) : (
+            <>
+              <Link to="/services/web-development">Web Development</Link>
+              <Link to="/mobileappdevelopment">Mobile App Development</Link>
+              <Link to="/services/e-commerce">E-Commerce Solutions</Link>
+              <Link to="/services/cloud">Cloud Services</Link>
+              <Link to="/services/it-support">IT Support &amp; Maintenance</Link>
+              <Link to="/services/ui-ux">UI/UX Design</Link>
+            </>
+          )}
         </div>
 
         <div className="sn-footer-col">
@@ -117,9 +136,7 @@ const Footer = () => {
               <path d="M12 21C12 21 5 14.5 5 9.5C5 5.6 8.1 2.5 12 2.5C15.9 2.5 19 5.6 19 9.5C19 14.5 12 21 12 21Z" />
               <circle cx="12" cy="9.5" r="2.5" />
             </svg>
-            <span>
-              A/321, Sun Trade Center, Near Gujarat Gas, Char Rasta, Vapi - 396195, Gujarat, India
-            </span>
+            <span>{address}</span>
           </div>
           <div className="sn-footer-contact-item">
             <svg
@@ -133,7 +150,7 @@ const Footer = () => {
             >
               <path d="M22 16.92V19.92C22 20.99 21.12 21.86 20.05 21.92C10.97 22.37 2.63 14.03 3.08 4.95C3.14 3.88 4.01 3 5.08 3H8.08C8.96 3 9.71 3.63 9.86 4.5L10.48 8.02C10.6 8.71 10.26 9.4 9.65 9.75L7.85 10.78C9.04 13.15 10.85 14.96 13.22 16.15L14.25 14.35C14.6 13.74 15.29 13.4 15.98 13.52L19.5 14.14C20.37 14.29 21 15.04 21 15.92L22 16.92Z" />
             </svg>
-            <a href="tel:+919023260875">+91 90232 60875</a>
+            <a href={`tel:${phone.replace(/\s+/g, '')}`}>{phone}</a>
           </div>
           <div className="sn-footer-contact-item">
             <svg
@@ -148,13 +165,13 @@ const Footer = () => {
               <rect x="3" y="5" width="18" height="14" rx="2" />
               <path d="M3 7L12 13L21 7" />
             </svg>
-            <a href="mailto:sanmatisolution@gmail.com">sanmatisolution@gmail.com</a>
+            <a href={`mailto:${email}`}>{email}</a>
           </div>
         </div>
       </div>
 
       <div className="sn-footer-bottom">
-        <span>&copy; 2026 Sanmati Solution. All Rights Reserved.</span>
+        <span>{footer.copyrightText || '© 2026 Sanmati Solution. All Rights Reserved.'}</span>
         <span className="sn-footer-legal">
           <Link to="/contact">Privacy Policy</Link> | <Link to="/contact">Terms &amp; Conditions</Link>
         </span>

@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { useSiteData } from '../context/SiteDataContext';
 import './ServicesPage.css';
 
 const OFFER_SERVICES = [
@@ -51,6 +52,19 @@ const WHY_POINTS = [
 ];
 
 const ServicesPage = () => {
+  const { content, services } = useSiteData();
+  const [showAllServices, setShowAllServices] = useState(false);
+  const servicesPage = content?.servicesPage || {};
+  const displayServices =
+    services.length > 0
+      ? services.map((svc) => ({
+          title: svc.title,
+          description: svc.description,
+          to: svc.link,
+          iconSrc: svc.iconSrc || '/img/services/1.png',
+        }))
+      : OFFER_SERVICES;
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -94,7 +108,7 @@ const ServicesPage = () => {
           <h1>
             Our <span>Services</span>
           </h1>
-          <p>Innovative IT Solutions for Your Business Growth</p>
+          <p>{servicesPage.heroSubtitle || 'Innovative IT Solutions for Your Business Growth'}</p>
           <div className="sp-hero-rule" />
         </div>
       </section>
@@ -158,12 +172,12 @@ const ServicesPage = () => {
               What We <span>Offer?</span>
             </h2>
             <p className="sp-offer-sub">
-              We provide end-to-end IT solutions to help you build, grow and scale your business in
-              the digital world.
+              {servicesPage.offerSubtitle ||
+                'We provide end-to-end IT solutions to help you build, grow and scale your business in the digital world.'}
             </p>
 
             <div className="sp-grid">
-              {OFFER_SERVICES.map((svc) => (
+              {(showAllServices ? displayServices : displayServices.slice(0, 6)).map((svc) => (
                 <Link to={svc.to} className="sp-card" key={svc.title}>
                   <div className="sp-card-ico">
                     <img src={svc.iconSrc} alt={svc.title} />
@@ -176,6 +190,18 @@ const ServicesPage = () => {
                 </Link>
               ))}
             </div>
+
+            {displayServices.length > 6 && (
+              <div style={{ display: 'flex', justifyContent: 'center', marginTop: 24 }}>
+                <button
+                  type="button"
+                  className="sp-btn"
+                  onClick={() => setShowAllServices((v) => !v)}
+                >
+                  {showAllServices ? 'Show Less' : 'View More'} &rarr;
+                </button>
+              </div>
+            )}
           </div>
         </section>
 
@@ -193,12 +219,12 @@ const ServicesPage = () => {
                 Sanmati <span>Solution?</span>
               </h2>
               <p className="sp-why-desc">
-                We are committed to delivering high-quality solutions with innovation, transparency
-                and long-term support.
+                {servicesPage.whySubtitle ||
+                  'We are committed to delivering high-quality solutions with innovation, transparency and long-term support.'}
               </p>
 
               <ul className="sp-checks">
-                {WHY_POINTS.map((point) => (
+                {(servicesPage.whyPoints?.length ? servicesPage.whyPoints : WHY_POINTS).map((point) => (
                   <li key={point}>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                       <rect x="2" y="2" width="20" height="20" rx="5" fill="#ff7900" />
@@ -243,13 +269,16 @@ const ServicesPage = () => {
                   />
                 </svg>
                 <div>
-                  <h3>Ready to Start Your Project?</h3>
-                  <p>Let&apos;s turn your ideas into reality with our expert team.</p>
+                  <h3>{servicesPage.ctaTitle || 'Ready to Start Your Project?'}</h3>
+                  <p>
+                    {servicesPage.ctaDesc ||
+                      "Let's turn your ideas into reality with our expert team."}
+                  </p>
                 </div>
               </div>
 
               <Link to="/contact" className="sp-btn">
-                Contact Us &rarr;
+                {servicesPage.ctaButtonText || 'Contact Us'} &rarr;
               </Link>
             </div>
           </div>

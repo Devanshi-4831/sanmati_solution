@@ -2,9 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { submitInquiry } from '../api/client';
+import { useSiteData } from '../context/SiteDataContext';
 import './ContactPage.css';
 
 const ContactPage = () => {
+  const { content } = useSiteData();
+  const contact = content?.contact || {};
+  const contactPage = content?.contactPage || {};
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -12,6 +17,8 @@ const ContactPage = () => {
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -22,10 +29,25 @@ const ContactPage = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    setFormData({ name: '', email: '', subject: '', message: '' });
+    setSubmitting(true);
+    setSubmitError('');
+    setSubmitted(false);
+    try {
+      await submitInquiry({
+        name: formData.name,
+        email: formData.email,
+        subject: formData.subject || 'General Inquiry',
+        message: formData.message,
+      });
+      setSubmitted(true);
+      setFormData({ name: '', email: '', subject: '', message: '' });
+    } catch (err) {
+      setSubmitError(err.message || 'Unable to send message right now.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -67,7 +89,7 @@ const ContactPage = () => {
           <h1>
             Contact <span>Us</span>
           </h1>
-          <p>We&apos;re here to help. Get in touch with us!</p>
+          <p>{contactPage.heroSubtitle || "We're here to help. Get in touch with us!"}</p>
           <div className="cp-hero-rule" />
         </div>
       </section>
@@ -114,8 +136,8 @@ const ContactPage = () => {
               </div>
               <div>
                 <h3>Call Us</h3>
-                <strong>+91 90232 60875</strong>
-                <span>Mon - Sat: 9AM - 7PM</span>
+                <strong>{contact.phone || '+91 90232 60875'}</strong>
+                <span>{contact.phoneHours || 'Mon - Sat: 9AM - 7PM'}</span>
               </div>
             </div>
 
@@ -128,8 +150,8 @@ const ContactPage = () => {
               </div>
               <div>
                 <h3>Email Us</h3>
-                <strong>sanmatisolution@gmail.com</strong>
-                <span>We reply within 24hrs</span>
+                <strong>{contact.email || 'sanmatisolution@gmail.com'}</strong>
+                <span>{contact.emailNote || 'We reply within 24hrs'}</span>
               </div>
             </div>
 
@@ -146,7 +168,9 @@ const ContactPage = () => {
               <div>
                 <h3>Our Location</h3>
                 <span>
-                  A/321, Sun Trade Center, Near Gujarat Gas, Char Rasta, Vapi - 396195, Gujarat
+                  {contact.address
+                    ? `${contact.address}, ${contact.addressCountry || 'Gujarat, India'}`
+                    : 'A/321, Sun Trade Center, Near Gujarat Gas, Char Rasta, Vapi - 396195, Gujarat'}
                 </span>
               </div>
             </div>
@@ -185,8 +209,9 @@ const ContactPage = () => {
                   <div>
                     <strong>Our Office</strong>
                     <span>
-                      A/321, Sun Trade Center, Near Gujarat Gas, Char Rasta, Vapi - 396195, Gujarat,
-                      India
+                      {contact.address
+                        ? `${contact.address}, ${contact.addressCountry || 'Gujarat, India'}`
+                        : 'A/321, Sun Trade Center, Near Gujarat Gas, Char Rasta, Vapi - 396195, Gujarat, India'}
                     </span>
                   </div>
                 </div>
@@ -202,7 +227,7 @@ const ContactPage = () => {
                   </div>
                   <div>
                     <strong>Call Us</strong>
-                    <span>+91 90232 60875</span>
+                    <span>{contact.phone || '+91 90232 60875'}</span>
                   </div>
                 </div>
 
@@ -215,20 +240,7 @@ const ContactPage = () => {
                   </div>
                   <div>
                     <strong>Email Us</strong>
-                    <span>sanmatisolution@gmail.com</span>
-                  </div>
-                </div>
-
-                <div className="cp-detail-item">
-                  <div className="cp-detail-ico">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <circle cx="12" cy="12" r="9" stroke="#09264f" strokeWidth="2" />
-                      <path d="M12 7v5l3.5 2" stroke="#09264f" strokeWidth="2" strokeLinecap="round" />
-                    </svg>
-                  </div>
-                  <div>
-                    <strong>Working Hours</strong>
-                    <span>Mon - Sat: 9:00 AM - 7:00 PM</span>
+                    <span>{contact.email || 'sanmatisolution@gmail.com'}</span>
                   </div>
                 </div>
               </div>
@@ -313,12 +325,18 @@ const ContactPage = () => {
                   </div>
                 )}
 
-                <button type="submit" className="cp-submit-btn">
+                {submitError && (
+                  <div className="cp-status-msg" style={{ background: '#fef2f2', color: '#b91c1c' }}>
+                    {submitError}
+                  </div>
+                )}
+
+                <button type="submit" className="cp-submit-btn" disabled={submitting}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="M21 3L3 11l7 3.5L21 3z" fill="#ffffff" />
                     <path d="M10 14.5L13.5 21L21 3L10 14.5z" fill="#ffe1c4" />
                   </svg>
-                  Send Message &rarr;
+                  {submitting ? 'Sending...' : 'Send Message \u2192'}
                 </button>
               </form>
             </div>

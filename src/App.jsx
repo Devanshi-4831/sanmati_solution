@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { SiteDataProvider } from './context/SiteDataContext';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
@@ -63,18 +64,20 @@ const ScrollRevealManager = () => {
 
 function App() {
   return (
-    <Router>
-      <ScrollRevealManager />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/services" element={<ServicesPage />} />
-        <Route path="/services/:serviceId" element={<ServiceDetailPage />} />
-        <Route path="/services/mobile-app-development" element={<MobileAppDevelopmentPage />} />
-        <Route path="/mobileappdevelopment" element={<MobileAppDevelopmentPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-      </Routes>
-    </Router>
+    <SiteDataProvider>
+      <Router>
+        <ScrollRevealManager />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/services/:serviceId" element={<ServiceDetailPage />} />
+          <Route path="/services/mobile-app-development" element={<MobileAppDevelopmentPage />} />
+          <Route path="/mobileappdevelopment" element={<MobileAppDevelopmentPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+        </Routes>
+      </Router>
+    </SiteDataProvider>
   );
 }
 

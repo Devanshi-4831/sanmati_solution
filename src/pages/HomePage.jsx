@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Footer from '../components/Footer';
+import { useSiteData } from '../context/SiteDataContext';
 import './HomePage.css';
 
 /* Reusable inline SVG icon set matching reference design */
@@ -405,13 +406,77 @@ const AvatarPortrait = ({ hair, shirt }) => (
   </svg>
 );
 
+const SERVICE_ICON_MAP = {
+  web: WebServiceSvg,
+  mobile: MobileServiceSvg,
+  ecommerce: EcommerceServiceSvg,
+  cloud: CloudServiceSvg,
+  support: SupportServiceSvg,
+  uiux: UiUxServiceSvg,
+};
+
 export default function HomePage() {
+  const { content, services, testimonials } = useSiteData();
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [introOpen, setIntroOpen] = useState(false);
   const [projectSlide, setProjectSlide] = useState(0);
   const [testiIdx, setTestiIdx] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [showAllServices, setShowAllServices] = useState(false);
+
+  const hero = content?.hero || {};
+  const about = content?.about || {};
+  const homeServices = content?.homeServices || {};
+  const homeProjects = content?.homeProjects || {};
+  const whyChoose = content?.whyChoose || {};
+  const homeCta = content?.homeCta || {};
+
+  const homeProjectSlides = React.useMemo(() => {
+    const items = homeProjects.items || [];
+    if (!items.length) return PROJECT_SLIDES;
+    const slides = [];
+    for (let i = 0; i < items.length; i += 3) {
+      slides.push(
+        items.slice(i, i + 3).map((item) => ({
+          title: item.title,
+          imageUrl: item.imageUrl,
+          Thumb: () =>
+            item.imageUrl ? (
+              <img
+                src={item.imageUrl}
+                alt={item.title}
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+            ) : (
+              <MernBlogThumb />
+            ),
+          BadgeIcon: WebAppBadgeIcon,
+        }))
+      );
+    }
+    return slides;
+  }, [homeProjects.items]);
+
+  const activeServices =
+    services.length > 0
+      ? services.map((svc) => ({
+          title: svc.title,
+          desc: svc.shortDesc || svc.description,
+          link: svc.link,
+          tone: svc.tone || 'blue',
+          Icon: SERVICE_ICON_MAP[svc.iconKey] || WebServiceSvg,
+        }))
+      : SERVICES;
+
+  const testimonialSlides = React.useMemo(() => {
+    if (!testimonials.length) return TESTIMONIAL_SLIDES;
+    const slides = [];
+    for (let i = 0; i < testimonials.length; i += 2) {
+      slides.push(testimonials.slice(i, i + 2));
+    }
+    return slides;
+  }, [testimonials]);
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 20);
@@ -422,10 +487,10 @@ export default function HomePage() {
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setTestiIdx((prev) => (prev + 1) % TESTIMONIAL_SLIDES.length);
+      setTestiIdx((prev) => (prev + 1) % testimonialSlides.length);
     }, 4000);
     return () => clearInterval(timer);
-  }, []);
+  }, [testimonialSlides.length]);
 
   return (
     <div className="hp-root">
@@ -564,13 +629,14 @@ export default function HomePage() {
               </div>
 
               <h1>
-                Simplifying Technology,
+                {hero.titleLine1 || 'Simplifying Technology,'}
                 <br />
-                <span>Amplifying</span> Success.
+                <span>{hero.titleHighlight || 'Amplifying'}</span> {hero.titleSuffix || 'Success.'}
               </h1>
 
               <p className="hp-hero-desc">
-                Sanmati Solution is your trusted IT partner for innovative web solutions, scalable applications and digital transformation.
+                {hero.description ||
+                  'Sanmati Solution is your trusted IT partner for innovative web solutions, scalable applications and digital transformation.'}
               </p>
 
               <div className="hp-hero-actions">
@@ -657,11 +723,15 @@ export default function HomePage() {
               <span>Our Services</span>
               <span className="hp-eyebrow-line" />
             </div>
-            <h2 className="hp-section-title">Powering Your Business with Technology</h2>
-            <p className="hp-section-sub">End-to-end IT solutions to build, scale and grow your business.</p>
+            <h2 className="hp-section-title">
+              {homeServices.title || 'Powering Your Business with Technology'}
+            </h2>
+            <p className="hp-section-sub">
+              {homeServices.subtitle || 'End-to-end IT solutions to build, scale and grow your business.'}
+            </p>
 
             <div className="hp-service-grid">
-              {SERVICES.map((svc) => {
+              {(showAllServices ? activeServices : activeServices.slice(0, 6)).map((svc) => {
                 const IconComp = svc.Icon;
                 return (
                   <Link key={svc.title} to={svc.link} className="hp-service-card">
@@ -682,6 +752,19 @@ export default function HomePage() {
                 );
               })}
             </div>
+
+            {activeServices.length > 6 && (
+              <div style={{ display: 'flex', justifyContent: 'center', marginTop: 22 }}>
+                <button
+                  type="button"
+                  className="hp-btn hp-btn-orange"
+                  onClick={() => setShowAllServices((v) => !v)}
+                >
+                  {showAllServices ? 'Show Less' : 'View More'}
+                  <ArrowRight size={14} color="#ffffff" />
+                </button>
+              </div>
+            )}
           </div>
         </section>
 
@@ -689,7 +772,7 @@ export default function HomePage() {
         <section className="hp-about" id="about">
           <div className="hp-container hp-about-grid">
             <div className="hp-about-media">
-              <img src="/img/about us.png" alt="Sanmati Solution office" />
+              <img src={about.imageUrl || '/img/about us.png'} alt="Sanmati Solution office" />
             </div>
 
             <div className="hp-about-copy">
@@ -698,27 +781,29 @@ export default function HomePage() {
                 <span>About Sanmati Solution</span>
               </div>
               <h2>
-                Your Technology Partner
-                <br />
-                for a Smarter Tomorrow
+                {about.title || (
+                  <>
+                    Your Technology Partner
+                    <br />
+                    for a Smarter Tomorrow
+                  </>
+                )}
               </h2>
               <p>
-                We are a passionate team of developers, designers and problem-solvers, dedicated to delivering innovative and reliable IT solutions. From web and mobile applications to cloud services, we help businesses grow in the digital world.
+                {about.description1 ||
+                  'We are a passionate team of developers, designers and problem-solvers, dedicated to delivering innovative and reliable IT solutions. From web and mobile applications to cloud services, we help businesses grow in the digital world.'}
               </p>
 
               <ul className="hp-checks">
-                <li>
-                  <span className="hp-check-badge"><CheckIcon /></span>
-                  Innovation Driven
-                </li>
-                <li>
-                  <span className="hp-check-badge"><CheckIcon /></span>
-                  Quality Assured
-                </li>
-                <li>
-                  <span className="hp-check-badge"><CheckIcon /></span>
-                  Client Focused
-                </li>
+                {(about.checks?.length
+                  ? about.checks
+                  : ['Innovation Driven', 'Quality Assured', 'Client Focused']
+                ).map((chk, idx) => (
+                  <li key={idx}>
+                    <span className="hp-check-badge"><CheckIcon /></span>
+                    {chk}
+                  </li>
+                ))}
               </ul>
 
               <Link to="/about" className="hp-btn hp-btn-dark">
@@ -738,8 +823,8 @@ export default function HomePage() {
                   </svg>
                 </div>
                 <div>
-                  <div className="hp-about-stat-num">500+</div>
-                  <div className="hp-about-stat-label">Happy Clients</div>
+                  <div className="hp-about-stat-num">{about.homeStats?.[0]?.value || '500+'}</div>
+                  <div className="hp-about-stat-label">{about.homeStats?.[0]?.label || 'Happy Clients'}</div>
                 </div>
               </div>
 
@@ -752,8 +837,8 @@ export default function HomePage() {
                   </svg>
                 </div>
                 <div>
-                  <div className="hp-about-stat-num">100+</div>
-                  <div className="hp-about-stat-label">Projects Delivered</div>
+                  <div className="hp-about-stat-num">{about.homeStats?.[1]?.value || '100+'}</div>
+                  <div className="hp-about-stat-label">{about.homeStats?.[1]?.label || 'Projects Delivered'}</div>
                 </div>
               </div>
 
@@ -765,8 +850,8 @@ export default function HomePage() {
                   </svg>
                 </div>
                 <div>
-                  <div className="hp-about-stat-num">4+</div>
-                  <div className="hp-about-stat-label">Years of Experience</div>
+                  <div className="hp-about-stat-num">{about.homeStats?.[2]?.value || '4+'}</div>
+                  <div className="hp-about-stat-label">{about.homeStats?.[2]?.label || 'Years of Experience'}</div>
                 </div>
               </div>
             </aside>
@@ -793,8 +878,10 @@ export default function HomePage() {
               <span>Our Projects</span>
               <span className="hp-eyebrow-line" />
             </div>
-            <h2 className="hp-section-title">Turning Ideas into Reality</h2>
-            <p className="hp-section-sub">Explore some of our recent projects and digital solutions.</p>
+            <h2 className="hp-section-title">{homeProjects.title || 'Turning Ideas into Reality'}</h2>
+            <p className="hp-section-sub">
+              {homeProjects.subtitle || 'Explore some of our recent projects and digital solutions.'}
+            </p>
 
             <div className="hp-projects-layout">
               <div className="hp-projects-slider-wrap">
@@ -802,7 +889,7 @@ export default function HomePage() {
                   className="hp-projects-track"
                   style={{ transform: `translateX(-${projectSlide * 100}%)` }}
                 >
-                  {PROJECT_SLIDES.map((slide, slideIdx) => (
+                  {homeProjectSlides.map((slide, slideIdx) => (
                     <div key={slideIdx} className="hp-projects-slide">
                       {slide.map((project) => (
                         <article key={`${slideIdx}-${project.title}`} className="hp-project-card">
@@ -820,7 +907,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="hp-project-dots" role="tablist" aria-label="Project slides">
-                  {PROJECT_SLIDES.map((_, idx) => (
+                  {homeProjectSlides.map((_, idx) => (
                     <button
                       key={idx}
                       type="button"
@@ -888,11 +975,18 @@ export default function HomePage() {
 
                 <div>
                   <h3>
-                    Have an Idea?
-                    <br />
-                    Let&apos;s Build It Together
+                    {homeProjects.ctaTitle || (
+                      <>
+                        Have an Idea?
+                        <br />
+                        Let&apos;s Build It Together
+                      </>
+                    )}
                   </h3>
-                  <p>Turn your ideas into powerful digital solutions with Sanmati Solution.</p>
+                  <p>
+                    {homeProjects.ctaDesc ||
+                      'Turn your ideas into powerful digital solutions with Sanmati Solution.'}
+                  </p>
                 </div>
 
                 <Link to="/contact" className="hp-btn hp-btn-orange">
@@ -914,12 +1008,17 @@ export default function HomePage() {
                 Why Choose Us
               </div>
               <h2>
-                Your Growth,
-                <br />
-                Our Commitment
+                {whyChoose.title || (
+                  <>
+                    Your Growth,
+                    <br />
+                    Our Commitment
+                  </>
+                )}
               </h2>
               <p className="hp-why-desc">
-                We focus on quality, innovation and long-term partnership to help you achieve more.
+                {whyChoose.description ||
+                  'We focus on quality, innovation and long-term partnership to help you achieve more.'}
               </p>
 
               <div className="hp-why-icons-row">
@@ -934,7 +1033,7 @@ export default function HomePage() {
                       <path d="M31.5 26C31.5 23 29.2 20.8 26.5 20.8" stroke="#f58200" strokeWidth="2.4" strokeLinecap="round" />
                     </svg>
                   </div>
-                  <span>Expert Team</span>
+                  <span>{whyChoose.badges?.[0] || 'Expert Team'}</span>
                 </div>
 
                 <div className="hp-why-badge-item">
@@ -945,7 +1044,7 @@ export default function HomePage() {
                       <path d="M18 14V19.5L22 22" stroke="#f58200" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </div>
-                  <span>On-Time Delivery</span>
+                  <span>{whyChoose.badges?.[1] || 'On-Time Delivery'}</span>
                 </div>
 
                 <div className="hp-why-badge-item">
@@ -957,7 +1056,7 @@ export default function HomePage() {
                       <path d="M7 16L15.5 9.5L20 12.5L28 6.5M28 6.5H23.5M28 6.5V11" stroke="#f58200" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </div>
-                  <span>Scalable Solutions</span>
+                  <span>{whyChoose.badges?.[2] || 'Scalable Solutions'}</span>
                 </div>
 
                 <div className="hp-why-badge-item">
@@ -971,7 +1070,7 @@ export default function HomePage() {
                       <path d="M18 15.5V18L19.8 19.2" stroke="#f58200" strokeWidth="1.8" strokeLinecap="round" />
                     </svg>
                   </div>
-                  <span>24/7 Support</span>
+                  <span>{whyChoose.badges?.[3] || '24/7 Support'}</span>
                 </div>
               </div>
             </div>
@@ -988,8 +1087,8 @@ export default function HomePage() {
                 </div>
 
                 <div key={testiIdx} className="hp-testi-cards-pair">
-                  {TESTIMONIAL_SLIDES[testiIdx].map((item) => (
-                    <div key={item.name} className="hp-testi-quote-card">
+                  {(testimonialSlides[testiIdx % testimonialSlides.length] || []).map((item) => (
+                    <div key={item._id || item.name} className="hp-testi-quote-card">
                       <div className="hp-testi-quote-text">
                         <span className="hp-testi-quote-icon">“</span>
                         <span>{item.quote}</span>
@@ -1020,7 +1119,7 @@ export default function HomePage() {
               </div>
 
               <div className="hp-testi-dots" role="tablist" aria-label="Client testimonials">
-                {TESTIMONIAL_SLIDES.map((_, idx) => (
+                {testimonialSlides.map((_, idx) => (
                   <button
                     key={idx}
                     type="button"
@@ -1051,17 +1150,21 @@ export default function HomePage() {
                   <path d="M3 4L23 19L43 4" stroke="#ffffff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 <div>
-                  <h2>Get in Touch</h2>
+                  <h2>{homeCta.title || 'Get in Touch'}</h2>
                   <p>
-                    Have any questions or need a custom solution?
-                    <br />
-                    We&apos;d love to hear from you.
+                    {homeCta.description || (
+                      <>
+                        Have any questions or need a custom solution?
+                        <br />
+                        We&apos;d love to hear from you.
+                      </>
+                    )}
                   </p>
                 </div>
               </div>
 
               <Link to="/contact" className="hp-btn hp-btn-orange">
-                Contact Us
+                {homeCta.buttonText || 'Contact Us'}
                 <ArrowRight size={14} color="#ffffff" />
               </Link>
             </div>
