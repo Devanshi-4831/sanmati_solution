@@ -1,4 +1,4 @@
-﻿import React, { useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -164,16 +164,16 @@ const ServicesPage = () => {
 
             <div className="sp-grid">
               {OFFER_SERVICES.map((svc) => (
-                <article className="sp-card" key={svc.title}>
+                <Link to={svc.to} className="sp-card" key={svc.title}>
                   <div className="sp-card-ico">
                     <img src={svc.iconSrc} alt={svc.title} />
                   </div>
                   <h3>{svc.title}</h3>
                   <p>{svc.description}</p>
-                  <Link to={svc.to} className="sp-card-link">
+                  <span className="sp-card-link">
                     Learn More &rarr;
-                  </Link>
-                </article>
+                  </span>
+                </Link>
               ))}
             </div>
           </div>

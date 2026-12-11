@@ -97,10 +97,12 @@
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
+  height: 100%;
+  overflow: hidden;
 }
 
 .hp-brand img {
-  height: 54px;
+  height: 76px;
   width: auto;
   object-fit: contain;
   display: block;
@@ -556,6 +558,9 @@
   align-items: center;
   gap: 13px;
   text-align: left;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
   transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
@@ -628,7 +633,8 @@
   transition: color 0.2s ease, gap 0.2s ease;
 }
 
-.hp-learn-more:hover {
+.hp-learn-more:hover,
+.hp-service-card:hover .hp-learn-more {
   color: var(--hp-orange);
   gap: 9px;
 }
@@ -1268,7 +1274,7 @@
 }
 
 .hp-footer-logo {
-  height: 52px;
+  height: 76px;
   width: auto;
   object-fit: contain;
   display: block;
@@ -1518,6 +1524,9 @@
 }
 
 @media (max-width: 680px) {
+  .hp-brand img {
+    height: 66px;
+  }
   .hp-nav,
   .hp-header-cta {
     display: none;

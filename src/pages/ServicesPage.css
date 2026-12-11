@@ -179,6 +179,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
   transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
@@ -235,7 +238,8 @@
   transition: gap 0.2s ease, color 0.2s ease;
 }
 
-.sp-card-link:hover {
+.sp-card-link:hover,
+.sp-card:hover .sp-card-link {
   color: #ff7900;
   gap: 9px;
 }
@@ -415,7 +419,7 @@
 }
 
 .sp-footer-logo-img {
-  height: 52px;
+  height: 76px;
   width: auto;
   object-fit: contain;
   mix-blend-mode: screen;

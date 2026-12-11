@@ -664,7 +664,7 @@ export default function HomePage() {
               {SERVICES.map((svc) => {
                 const IconComp = svc.Icon;
                 return (
-                  <article key={svc.title} className="hp-service-card">
+                  <Link key={svc.title} to={svc.link} className="hp-service-card">
                     <div className={`hp-service-icon-wrap ${svc.tone}`}>
                       <div className="hp-service-icon-inner">
                         <IconComp />
@@ -673,12 +673,12 @@ export default function HomePage() {
                     <div className="hp-service-body">
                       <h3>{svc.title}</h3>
                       <p>{svc.desc}</p>
-                      <Link to={svc.link} className="hp-learn-more">
+                      <span className="hp-learn-more">
                         Learn More
                         <ArrowRight size={13} color="#082653" />
-                      </Link>
+                      </span>
                     </div>
-                  </article>
+                  </Link>
                 );
               })}
             </div>
