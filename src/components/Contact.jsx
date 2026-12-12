@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { MapPin, Phone, Mail, Send, CheckCircle } from 'lucide-react';
+import CustomSelect from './CustomSelect';
 import './Contact.css';
 
 const Contact = () => {
   const [formState, setFormState] = useState('idle'); // 'idle' | 'submitted'
+  const [selectedService, setSelectedService] = useState('web');
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -77,12 +79,17 @@ const Contact = () => {
 
                 <div className="form-group">
                   <label htmlFor="service">Service Interested In</label>
-                  <select id="service">
-                    <option value="web">Website Development</option>
-                    <option value="app">Mobile App Development</option>
-                    <option value="software">Custom Software</option>
-                    <option value="other">Other</option>
-                  </select>
+                  <CustomSelect
+                    id="service"
+                    value={selectedService}
+                    onChange={setSelectedService}
+                    options={[
+                      { value: 'web', label: 'Website Development' },
+                      { value: 'app', label: 'Mobile App Development' },
+                      { value: 'software', label: 'Custom Software' },
+                      { value: 'other', label: 'Other' },
+                    ]}
+                  />
                 </div>
 
                 <div className="form-group">

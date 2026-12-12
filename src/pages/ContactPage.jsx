@@ -2,8 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import { submitInquiry } from '../api/client';
+import { submitInquiry } from '../services/siteService';
 import { useSiteData } from '../context/SiteDataContext';
+import CustomSelect from '../components/CustomSelect';
 import './ContactPage.css';
 
 const ContactPage = () => {
@@ -288,20 +289,21 @@ const ContactPage = () => {
 
                 <div className="cp-field">
                   <label htmlFor="cp-subject">Subject</label>
-                  <select
+                  <CustomSelect
                     id="cp-subject"
-                    name="subject"
                     value={formData.subject}
-                    onChange={handleChange}
-                  >
-                    <option value="">Select subject</option>
-                    <option value="Web Development">Web Development</option>
-                    <option value="Mobile App Development">Mobile App Development</option>
-                    <option value="E-commerce Solutions">E-commerce Solutions</option>
-                    <option value="Cloud Services">Cloud Services</option>
-                    <option value="UI/UX Design">UI/UX Design</option>
-                    <option value="IT Support & Maintenance">IT Support &amp; Maintenance</option>
-                  </select>
+                    placeholder="Select subject"
+                    onChange={(val) => setFormData((prev) => ({ ...prev, subject: val }))}
+                    options={[
+                      { value: '', label: 'Select subject' },
+                      { value: 'Web Development', label: 'Web Development' },
+                      { value: 'Mobile App Development', label: 'Mobile App Development' },
+                      { value: 'E-commerce Solutions', label: 'E-commerce Solutions' },
+                      { value: 'Cloud Services', label: 'Cloud Services' },
+                      { value: 'UI/UX Design', label: 'UI/UX Design' },
+                      { value: 'IT Support & Maintenance', label: 'IT Support & Maintenance' },
+                    ]}
+                  />
                 </div>
 
                 <div className="cp-field">

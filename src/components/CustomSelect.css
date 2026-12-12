@@ -1,0 +1,117 @@
+.sn-cs {
+  position: relative;
+  width: 100%;
+}
+
+.sn-cs-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid #dce6f3;
+  border-radius: 10px;
+  background: #f9fbff;
+  color: #082653;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.sn-cs-trigger:hover {
+  border-color: #cbd5e1;
+}
+
+.sn-cs.open .sn-cs-trigger,
+.sn-cs-trigger:focus-visible {
+  outline: none;
+  border-color: #f58634;
+  box-shadow: 0 0 0 3px rgba(245, 134, 52, 0.14);
+}
+
+.sn-cs-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sn-cs-label.placeholder {
+  color: #94a3b8;
+}
+
+.sn-cs-arrow {
+  flex-shrink: 0;
+  color: #64748b;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.sn-cs.open .sn-cs-arrow {
+  transform: rotate(180deg);
+  color: #f58634;
+}
+
+.sn-cs-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 5px;
+  box-shadow: 0 14px 32px rgba(8, 38, 83, 0.14);
+  max-height: 290px;
+  overflow-y: auto;
+  animation: snCsFadeIn 0.15s ease;
+}
+
+@keyframes snCsFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sn-cs-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sn-cs-option:hover {
+  background: #fff7ed;
+  color: #082653;
+}
+
+.sn-cs-option.selected {
+  background: #fff3e6;
+  color: #c25900;
+  font-weight: 600;
+}
+
+.sn-cs-check {
+  flex-shrink: 0;
+  color: #f58634;
+}
