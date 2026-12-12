@@ -1,9 +1,9 @@
-import webImg from './assets/services1/Web Development-.png';
-import mobileImg from './assets/services1/mobile-app-1.png';
-import ecommerceImg from './assets/services1/e-commerce.png';
-import cloudImg from './assets/services1/SEO.png';
-import supportImg from './assets/services1/Testing 3d-compressed.png';
-import uiuxImg from './assets/services1/graphic-design.png';
+import webImg from '../assets/services1/Web Development-.png';
+import mobileImg from '../assets/services1/mobile-app-1.png';
+import ecommerceImg from '../assets/services1/e-commerce.png';
+import cloudImg from '../assets/services1/SEO.png';
+import supportImg from '../assets/services1/Testing 3d-compressed.png';
+import uiuxImg from '../assets/services1/graphic-design.png';
 
 export const servicesData = [
   {

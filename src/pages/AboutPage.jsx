@@ -489,7 +489,10 @@ const AboutPage = () => {
 
             <div className="ap-photo-wrap">
               <div className="ap-photo-card">
-                <img src="/img/images.png" alt="Sanmati Solution team collaborating in office" />
+                <img
+                  src={aboutPage.storyImageUrl || '/img/images.png'}
+                  alt="Sanmati Solution team collaborating in office"
+                />
               </div>
               <div className="ap-trust-tag">
                 <span className="ap-trust-icon">

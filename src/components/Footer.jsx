@@ -4,7 +4,7 @@ import { useSiteData } from '../context/SiteDataContext';
 import './Footer.css';
 
 const Footer = () => {
-  const { content, services } = useSiteData();
+  const { content } = useSiteData();
   const contact = content?.contact || {};
   const footer = content?.footer || {};
   const phone = contact.phone || '+91 90232 60875';
@@ -99,26 +99,6 @@ const Footer = () => {
           <Link to="/services">Services</Link>
           <Link to="/about">About</Link>
           <Link to="/contact">Contact</Link>
-        </div>
-
-        <div className="sn-footer-col">
-          <h3>Our Services</h3>
-          {services.length > 0 ? (
-            services.map((svc) => (
-              <Link key={svc._id || svc.slug} to={svc.link}>
-                {svc.title}
-              </Link>
-            ))
-          ) : (
-            <>
-              <Link to="/services/web-development">Web Development</Link>
-              <Link to="/mobileappdevelopment">Mobile App Development</Link>
-              <Link to="/services/e-commerce">E-Commerce Solutions</Link>
-              <Link to="/services/cloud">Cloud Services</Link>
-              <Link to="/services/it-support">IT Support &amp; Maintenance</Link>
-              <Link to="/services/ui-ux">UI/UX Design</Link>
-            </>
-          )}
         </div>
 
         <div className="sn-footer-col">

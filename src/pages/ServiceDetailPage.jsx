@@ -13,16 +13,52 @@ const ALL_TECH_ICONS = Object.values(SERVICE_DETAILS).reduce((acc, item) => {
   return acc;
 }, {});
 
+const DEFAULT_PROCESS_STEPS = SERVICE_DETAILS['web-development'].steps;
+const DEFAULT_FEATURE_PRESETS = SERVICE_DETAILS['web-development'].features;
+
 const ServiceDetailPage = () => {
   const { serviceId } = useParams();
   const { services } = useSiteData();
   const resolvedKey = SERVICE_ALIASES[serviceId] || serviceId || 'web-development';
-  const baseData = SERVICE_DETAILS[resolvedKey] || SERVICE_DETAILS['web-development'];
 
   const dbService = services.find(
-    (s) => s.slug === resolvedKey || s.slug === serviceId || s.link === `/services/${serviceId}`
+    (s) =>
+      s.slug === resolvedKey ||
+      s.slug === serviceId ||
+      s.link === `/services/${serviceId}` ||
+      s.link === `/${serviceId}`
   );
   const dbDetail = dbService?.detail || {};
+  const preset = SERVICE_DETAILS[resolvedKey];
+  const isCustomService = !preset;
+
+  const customTitle = dbService?.title || serviceId || 'Service';
+  const titleWords = customTitle.trim().split(/\s+/);
+  const customHeroWhite = titleWords.length > 1 ? titleWords.slice(0, -1).join(' ') : customTitle;
+  const customHeroOrange = titleWords.length > 1 ? titleWords[titleWords.length - 1] : '';
+
+  const baseData = preset || {
+    breadcrumb: customTitle,
+    heroWhite: customHeroWhite,
+    heroOrange: customHeroOrange,
+    heroSubtitle: dbService?.shortDesc || '',
+    introTitleParts: [customTitle, '', '', ''],
+    introDesc: dbService?.description || '',
+    showcaseImg: '',
+    featuresHeading: ['Why Choose Our ', customTitle, ' Services?'],
+    features: [],
+    processTitle: [`Our ${customTitle}`, 'Process'],
+    processDesc: 'A smooth and transparent process to turn your ideas into a successful digital solution.',
+    steps: DEFAULT_PROCESS_STEPS,
+    projectsTitle: ['Explore Our', 'Recent Projects'],
+    projectsDesc: `Check out some of our ${customTitle.toLowerCase()} projects.`,
+    projectSlides: [],
+    techDesc: 'We work with modern technologies to build future-ready solutions.',
+    techStack: [],
+    ctaTitle: ["Let's Build Something", 'Great Together!'],
+    ctaDesc:
+      "Have a project in mind? Get in touch with our team and let's bring your ideas to life.",
+  };
 
   const projectSlides = React.useMemo(() => {
     if (Array.isArray(dbDetail.projects) && dbDetail.projects.length > 0) {
@@ -58,7 +94,8 @@ const ServiceDetailPage = () => {
   const features = React.useMemo(() => {
     if (Array.isArray(dbDetail.features) && dbDetail.features.length > 0) {
       return dbDetail.features.slice(0, 5).map((f, i) => ({
-        ...(baseData.features[i % baseData.features.length] || baseData.features[0]),
+        ...(baseData.features[i % Math.max(1, baseData.features.length)] ||
+          DEFAULT_FEATURE_PRESETS[i % DEFAULT_FEATURE_PRESETS.length]),
         title: f.title,
         desc: f.desc,
       }));
@@ -69,6 +106,7 @@ const ServiceDetailPage = () => {
   const data = {
     ...baseData,
     heroSubtitle: dbDetail.heroSubtitle || baseData.heroSubtitle,
+    introTitle: dbDetail.introTitle || '',
     introDesc: dbDetail.introDesc || baseData.introDesc,
     showcaseImg: dbDetail.showcaseImg || baseData.showcaseImg,
     features,
@@ -94,7 +132,10 @@ const ServiceDetailPage = () => {
     });
   };
 
-  const currentProjects = data.projectSlides[projSlide % data.projectSlides.length];
+  const currentProjects =
+    data.projectSlides.length > 0
+      ? data.projectSlides[projSlide % data.projectSlides.length]
+      : [];
 
   return (
     <div className="mad-root">
@@ -164,11 +205,17 @@ const ServiceDetailPage = () => {
                 Our Service
               </span>
               <h2>
-                {data.introTitleParts[0]}
-                <br />
-                {data.introTitleParts[1]}
-                <span className="mad-orange-txt">{data.introTitleParts[2]}</span>
-                {data.introTitleParts[3] || ''}
+                {isCustomService && data.introTitle ? (
+                  data.introTitle
+                ) : (
+                  <>
+                    {data.introTitleParts[0]}
+                    <br />
+                    {data.introTitleParts[1]}
+                    <span className="mad-orange-txt">{data.introTitleParts[2]}</span>
+                    {data.introTitleParts[3] || ''}
+                  </>
+                )}
               </h2>
               <p>{data.introDesc}</p>
 
@@ -188,35 +235,39 @@ const ServiceDetailPage = () => {
               </div>
             </div>
 
-            <div className="mad-showcase-wrap">
-              <img src={data.showcaseImg} alt={data.breadcrumb} />
-            </div>
+            {data.showcaseImg && (
+              <div className="mad-showcase-wrap">
+                <img src={data.showcaseImg} alt={data.breadcrumb} />
+              </div>
+            )}
           </div>
         </section>
 
         {/* Key Features */}
-        <section className="mad-features">
-          <div className="mad-container">
-            <div className="mad-eyebrow-line centered">Key Features</div>
-            <h2 className="mad-section-title">
-              {data.featuresHeading[0]}
-              <span className="mad-orange-txt">{data.featuresHeading[1]}</span>
-              {data.featuresHeading[2]}
-            </h2>
+        {data.features.length > 0 && (
+          <section className="mad-features">
+            <div className="mad-container">
+              <div className="mad-eyebrow-line centered">Key Features</div>
+              <h2 className="mad-section-title">
+                {data.featuresHeading[0]}
+                <span className="mad-orange-txt">{data.featuresHeading[1]}</span>
+                {data.featuresHeading[2]}
+              </h2>
 
-            <div className="mad-feat-grid">
-              {data.features.map((feat) => (
-                <article className="mad-feat-card" key={feat.title}>
-                  <div className="mad-feat-ico" style={{ background: feat.bg }}>
-                    {feat.icon}
-                  </div>
-                  <h3>{feat.title}</h3>
-                  <p>{feat.desc}</p>
-                </article>
-              ))}
+              <div className="mad-feat-grid">
+                {data.features.map((feat) => (
+                  <article className="mad-feat-card" key={feat.title}>
+                    <div className="mad-feat-ico" style={{ background: feat.bg }}>
+                      {feat.icon}
+                    </div>
+                    <h3>{feat.title}</h3>
+                    <p>{feat.desc}</p>
+                  </article>
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* Our Process */}
         <section className="mad-process">
@@ -250,7 +301,8 @@ const ServiceDetailPage = () => {
         </section>
 
         {/* Explore Recent Projects */}
-        <section className="mad-projects">
+        {data.projectSlides.length > 0 && (
+          <section className="mad-projects">
           <div className="mad-container mad-projects-grid">
             <div className="mad-projects-intro">
               <div className="mad-eyebrow-line">Our Work</div>
@@ -333,7 +385,8 @@ const ServiceDetailPage = () => {
               </div>
             </div>
           </div>
-        </section>
+          </section>
+        )}
 
         {/* Our Technology Stack + CTA */}
         <section className="mad-bottom-pair">
@@ -343,21 +396,23 @@ const ServiceDetailPage = () => {
                 Our <span className="mad-orange-txt">Technology</span> Stack
               </h2>
               <p>{data.techDesc}</p>
-              <div
-                className="mad-tech-row"
-                style={{ gridTemplateColumns: `repeat(${data.techStack.length}, 1fr)` }}
-              >
-                {data.techStack.map((tech) => (
-                  <div
-                    className="mad-tech-tile"
-                    key={tech.name}
-                    title={tech.name}
-                    aria-label={tech.name}
-                  >
-                    {tech.icon}
-                  </div>
-                ))}
-              </div>
+              {data.techStack.length > 0 && (
+                <div
+                  className="mad-tech-row"
+                  style={{ gridTemplateColumns: 'repeat(7, 1fr)' }}
+                >
+                  {data.techStack.map((tech) => (
+                    <div
+                      className="mad-tech-tile"
+                      key={tech.name}
+                      title={tech.name}
+                      aria-label={tech.name}
+                    >
+                      {tech.icon}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className="mad-cta-card">

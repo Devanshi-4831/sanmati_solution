@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { fetchSiteData } from '../api/client';
+import { fetchSiteData } from '../services/siteService';
 
 const SiteDataContext = createContext({
   content: null,

@@ -419,11 +419,16 @@ export default function HomePage() {
   const { content, services, testimonials } = useSiteData();
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+
+  const navServiceLinks =
+    services.length > 0
+      ? services.map((svc) => ({ title: svc.title, path: svc.link }))
+      : SERVICES.map((svc) => ({ title: svc.title, path: svc.link }));
   const [introOpen, setIntroOpen] = useState(false);
   const [projectSlide, setProjectSlide] = useState(0);
   const [testiIdx, setTestiIdx] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [showAllServices, setShowAllServices] = useState(false);
 
   const hero = content?.hero || {};
   const about = content?.about || {};
@@ -496,7 +501,10 @@ export default function HomePage() {
     <div className="hp-root">
       {/* ================= HEADER + HERO UNIFIED ================= */}
       <div className="hp-hero-wrapper">
-        <div className="hp-hero-bg-layer" />
+        <div
+          className="hp-hero-bg-layer"
+          style={hero.imageUrl ? { backgroundImage: `url('${hero.imageUrl}')` } : undefined}
+        />
         <div className="hp-hero-gradient" />
 
         <header className={`hp-header${isScrolled ? ' scrolled' : ''}`}>
@@ -511,7 +519,7 @@ export default function HomePage() {
             </Link>
 
             <div
-              className="hp-services-dropdown-wrap"
+              className={`hp-services-dropdown-wrap${servicesOpen ? ' open' : ''}`}
               onMouseEnter={() => setServicesOpen(true)}
               onMouseLeave={() => setServicesOpen(false)}
             >
@@ -528,10 +536,17 @@ export default function HomePage() {
 
               {servicesOpen && (
                 <div className="hp-dropdown-menu">
-                  {SERVICES.map((svc) => (
+                  <Link
+                    to="/services"
+                    className="hp-dropdown-item hp-dropdown-all"
+                    onClick={() => setServicesOpen(false)}
+                  >
+                    All Services
+                  </Link>
+                  {navServiceLinks.map((svc) => (
                     <Link
-                      key={svc.title}
-                      to={svc.link}
+                      key={svc.path}
+                      to={svc.path}
                       className="hp-dropdown-item"
                       onClick={() => setServicesOpen(false)}
                     >
@@ -574,7 +589,46 @@ export default function HomePage() {
         {mobileMenuOpen && (
           <div className="hp-mobile-menu">
             <Link to="/" className="hp-nav-link active" onClick={() => setMobileMenuOpen(false)}>Home</Link>
-            <Link to="/services" className="hp-nav-link" onClick={() => setMobileMenuOpen(false)}>Services</Link>
+            <div className="hp-mobile-services">
+              <button
+                type="button"
+                className={`hp-mobile-services-btn${mobileServicesOpen ? ' open' : ''}`}
+                onClick={() => setMobileServicesOpen((prev) => !prev)}
+                aria-expanded={mobileServicesOpen}
+              >
+                <span>Services</span>
+                <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                  <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+              {mobileServicesOpen && (
+                <div className="hp-mobile-submenu">
+                  <Link
+                    to="/services"
+                    className="hp-mobile-subitem"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      setMobileServicesOpen(false);
+                    }}
+                  >
+                    All Services
+                  </Link>
+                  {navServiceLinks.map((svc) => (
+                    <Link
+                      key={svc.path}
+                      to={svc.path}
+                      className="hp-mobile-subitem"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        setMobileServicesOpen(false);
+                      }}
+                    >
+                      {svc.title}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
             <Link to="/about" className="hp-nav-link" onClick={() => setMobileMenuOpen(false)}>About</Link>
             <Link to="/contact" className="hp-nav-link" onClick={() => setMobileMenuOpen(false)}>Contact</Link>
             <a href="#contact" className="hp-btn hp-btn-orange" onClick={() => setMobileMenuOpen(false)}>
@@ -731,7 +785,7 @@ export default function HomePage() {
             </p>
 
             <div className="hp-service-grid">
-              {(showAllServices ? activeServices : activeServices.slice(0, 6)).map((svc) => {
+              {activeServices.slice(0, 6).map((svc) => {
                 const IconComp = svc.Icon;
                 return (
                   <Link key={svc.title} to={svc.link} className="hp-service-card">
@@ -753,18 +807,12 @@ export default function HomePage() {
               })}
             </div>
 
-            {activeServices.length > 6 && (
-              <div style={{ display: 'flex', justifyContent: 'center', marginTop: 22 }}>
-                <button
-                  type="button"
-                  className="hp-btn hp-btn-orange"
-                  onClick={() => setShowAllServices((v) => !v)}
-                >
-                  {showAllServices ? 'Show Less' : 'View More'}
-                  <ArrowRight size={14} color="#ffffff" />
-                </button>
-              </div>
-            )}
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: 24 }}>
+              <Link to="/services" className="hp-btn hp-btn-orange">
+                View More Services
+                <ArrowRight size={14} color="#ffffff" />
+              </Link>
+            </div>
           </div>
         </section>
 

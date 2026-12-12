@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useSiteData } from '../context/SiteDataContext';
 import './Navbar.css';
 
 const SERVICE_LINKS = [
@@ -13,9 +14,16 @@ const SERVICE_LINKS = [
 
 const Navbar = () => {
   const { pathname } = useLocation();
+  const { services } = useSiteData();
   const [isScrolled, setIsScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+
+  const navServiceLinks =
+    services.length > 0
+      ? services.map((svc) => ({ title: svc.title, path: svc.link }))
+      : SERVICE_LINKS;
 
   const isServicesActive =
     pathname.startsWith('/services') || pathname === '/mobileappdevelopment';
@@ -32,6 +40,12 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    setServicesOpen(false);
+    setMobileMenuOpen(false);
+    setMobileServicesOpen(false);
+  }, [pathname]);
+
   return (
     <header className={`sn-navbar${isScrolled ? ' scrolled' : ''}`}>
       <div className="sn-nav-container">
@@ -45,7 +59,7 @@ const Navbar = () => {
           </Link>
 
           <div
-            className="sn-dropdown-wrap"
+            className={`sn-dropdown-wrap${servicesOpen ? ' open' : ''}`}
             onMouseEnter={() => setServicesOpen(true)}
             onMouseLeave={() => setServicesOpen(false)}
           >
@@ -70,16 +84,16 @@ const Navbar = () => {
               <div className="sn-dropdown-menu">
                 <Link
                   to="/services"
-                  className="sn-dropdown-item"
+                  className={`sn-dropdown-item sn-dropdown-all${pathname === '/services' ? ' active' : ''}`}
                   onClick={() => setServicesOpen(false)}
                 >
                   All Services
                 </Link>
-                {SERVICE_LINKS.map((svc) => (
+                {navServiceLinks.map((svc) => (
                   <Link
                     key={svc.path}
                     to={svc.path}
-                    className="sn-dropdown-item"
+                    className={`sn-dropdown-item${pathname === svc.path ? ' active' : ''}`}
                     onClick={() => setServicesOpen(false)}
                   >
                     {svc.title}
@@ -146,13 +160,55 @@ const Navbar = () => {
           >
             Home
           </Link>
-          <Link
-            to="/services"
-            className={`sn-nav-link${isServicesActive ? ' active' : ''}`}
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            Services
-          </Link>
+
+          <div className="sn-mobile-services">
+            <button
+              type="button"
+              className={`sn-mobile-services-btn${isServicesActive ? ' active' : ''}${mobileServicesOpen ? ' open' : ''}`}
+              onClick={() => setMobileServicesOpen((prev) => !prev)}
+              aria-expanded={mobileServicesOpen}
+            >
+              <span>Services</span>
+              <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path
+                  d="M2.5 4.5L6 8L9.5 4.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+
+            {mobileServicesOpen && (
+              <div className="sn-mobile-submenu">
+                <Link
+                  to="/services"
+                  className={`sn-mobile-subitem${pathname === '/services' ? ' active' : ''}`}
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setMobileServicesOpen(false);
+                  }}
+                >
+                  All Services
+                </Link>
+                {navServiceLinks.map((svc) => (
+                  <Link
+                    key={svc.path}
+                    to={svc.path}
+                    className={`sn-mobile-subitem${pathname === svc.path ? ' active' : ''}`}
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      setMobileServicesOpen(false);
+                    }}
+                  >
+                    {svc.title}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+
           <Link
             to="/about"
             className={`sn-nav-link${isAboutActive ? ' active' : ''}`}
